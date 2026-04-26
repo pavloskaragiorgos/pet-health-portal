@@ -70,6 +70,24 @@ const reverseDayMap = {
   Sunday: "Κυριακή",
 };
 
+const HOLIDAYS_2026 = [
+  "2026-01-01", // New Year
+  "2026-01-06", // Epiphany
+  "2026-02-23", // Clean Monday
+  "2026-03-25", // Independence Day
+  "2026-04-10", // Good Friday (Orthodox)
+  "2026-04-11", // Holy Saturday
+  "2026-04-12", // Easter Sunday
+  "2026-04-13", // Easter Monday
+  "2026-05-01", // Labor Day
+  "2026-05-31", // Pentecost
+  "2026-06-01", // Holy Spirit
+  "2026-08-15", // Assumption
+  "2026-10-28", // Ohi Day
+  "2026-12-25", // Christmas
+  "2026-12-26"  // Boxing Day
+];
+
 const pad2 = (n) => String(n).padStart(2, "0");
 const formatDateGR = (date) =>
   date.toLocaleDateString("el-GR", {
@@ -359,11 +377,17 @@ const BookAppointment = () => {
     const dateStr = date.toLocaleDateString("en-CA");
     const slotStartMin = hour * 60;
 
+    // Check if it's a holiday - holidays are unavailable unless explicitly added to extra availability
+    const isHoliday = HOLIDAYS_2026.includes(dateStr);
+
     // Check extraAvailability first - these override everything and don't require service checks
     const extras = extraAvailability.filter((e) => e.date === dateStr);
     for (const ex of extras) {
       if (slotStartMin >= toMin(ex.start) && slotStartMin < toMin(ex.end)) return true;
     }
+
+    // If it's a holiday and no extra availability for this slot, block it
+    if (isHoliday) return false;
 
     // Check if cancelled - this blocks the slot
     const cancels = cancelledAvailability.filter((c) => c.date === dateStr);
@@ -630,14 +654,15 @@ const getSlotVisual = (date, hour, service) => {
     const hour = Number(String(selectedTime).slice(0, 2));
     if (isPastSlot(selectedDate, hour)) return false;
 
-   
     if (isOwner && !selectedPetId) return false;
 
-    //slot validity
+    // Allow booking if slot is preselected, even if canPickSlotForService returns false (first render after navigation)
+    if (preselectedSlot) return true;
+
     if (!canPickSlotForService(selectedDate, hour, selectedService)) return false;
 
     return true;
-  }, [vetId, selectedService, selectedTime, selectedDate, selectedPetId, isOwner]);
+  }, [vetId, selectedService, selectedTime, selectedDate, selectedPetId, isOwner, preselectedSlot]);
 
   function shortId() {
     return Math.random().toString(36).substr(2, 8);
@@ -804,7 +829,13 @@ const getSlotVisual = (date, hour, service) => {
       <header className="bo-header">
         
           <button 
-              onClick={() => navigate(-1)} 
+              onClick={() => {
+                if (location.state && location.state.__selectVetFilters) {
+                  navigate("/select-vet", { state: { __selectVetFilters: location.state.__selectVetFilters } });
+                } else {
+                  navigate(-1);
+                }
+              }}
               style={{ background: 'none', marginbottom: "10px", border: 'none', cursor: 'pointer', color: '#666', display: 'flex', alignItems: 'center' }}
               title="Πίσω"
           >

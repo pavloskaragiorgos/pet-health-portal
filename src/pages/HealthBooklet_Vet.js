@@ -570,6 +570,7 @@ const HealthBooklet = () => {
               style={{ opacity: /^\d{15}$/.test(searchMicrochip) ? 1 : 0.5, cursor: /^\d{15}$/.test(searchMicrochip) ? "pointer" : "not-allowed" }}
               >Αναζήτηση</button>
           </div>
+          {searchError && <div className="HealthBooklet-error" style={{ fontSize: "13px", color: "#dc3545" }}>{searchError}</div>}
         </div>
      </div>
     {foundPet && (

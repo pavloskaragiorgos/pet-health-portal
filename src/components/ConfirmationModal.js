@@ -1,7 +1,9 @@
 import React from "react";
 import "./ConfirmationModal.css";
 
-const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message, confirmLabel = "Ναι", gender }) => {
+console.log("ConfirmationModal RENDERED");
+
+const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message, confirmLabel = "Ναι", gender, children }) => {
   if (!isOpen) return null;
 
   const pronoun = gender === "female" ? "σίγουρη" : "σίγουρος";
@@ -13,6 +15,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message, confirm
         <div className="cm-content">
           <h3 className="cm-title">{title}</h3>
           <p className="cm-message">{message.replace("{pronoun}", pronoun)}</p>
+          {children}
           <div className="cm-actions">
             <button className="cm-btn cm-cancel" onClick={onClose}>Ακύρωση</button>
             <button className="cm-btn cm-confirm" onClick={onConfirm}>{confirmLabel}</button>

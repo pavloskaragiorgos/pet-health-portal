@@ -11,6 +11,7 @@ import ConfirmationModal from "./ConfirmationModal";
 const AppointmentCard = ({ appointment, onClose, onAction }) => {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
+  const [cancelNote, setCancelNote] = useState("");
 
   const storedUser = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem("mypet_user") || "null") : null;
   const gender = storedUser?.gender || null;
@@ -82,7 +83,7 @@ const AppointmentCard = ({ appointment, onClose, onAction }) => {
   const config = getStatusConfig(status);
 
   const handleActionClick = (action) => {
-    if (action === "reject" || action === "cancel") {
+    if (action === "cancel" || action === "reject") {
       setPendingAction(action);
       setIsConfirmOpen(true);
     } else {
@@ -92,7 +93,12 @@ const AppointmentCard = ({ appointment, onClose, onAction }) => {
 
   const handleConfirm = () => {
     setIsConfirmOpen(false);
-    if (pendingAction) onAction(pendingAction);
+    if (pendingAction === "cancel" || pendingAction === "reject") {
+      onAction(pendingAction, cancelNote);
+      setCancelNote("");
+    } else {
+      onAction(pendingAction);
+    }
     setPendingAction(null);
   };
 
@@ -196,7 +202,21 @@ const AppointmentCard = ({ appointment, onClose, onAction }) => {
       message={pendingAction === "reject" ? "Είστε {pronoun} ότι θέλετε να απορρίψετε το ραντεβού; Αυτό θα διαγράψει το ραντεβού και θα ειδοποιήσει τον ιδιοκτήτη." : "Είστε {pronoun} ότι θέλετε να ακυρώσετε το ραντεβού; Αυτό θα ειδοποιήσει τον ιδιοκτήτη."}
       confirmLabel="Επιβεβαίωση"
       gender={gender}
-    />
+    >
+
+      {(pendingAction === "cancel" || pendingAction === "reject") && (
+        <div style={{ marginTop: 16 }}>
+          <label style={{ fontWeight: 500, display: "block", marginBottom: 6 }}>Σημείωση (προαιρετικό):</label>
+          <textarea
+            value={cancelNote}
+            onChange={e => setCancelNote(e.target.value)}
+            rows={3}
+            style={{ width: "96%", borderRadius: 6, border: "1px solid #ccc", padding: 8, resize: "vertical" }}
+            placeholder="Γράψτε ένα μήνυμα..."
+          />
+        </div>
+      )}
+    </ConfirmationModal>
     </div>
   );
 };

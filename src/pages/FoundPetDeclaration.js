@@ -258,7 +258,7 @@ const FoundPetDeclaration = () => {
         break;
       case "foundDate":
         if (!value) {
-          const minDate = isoNDaysAgo(14);
+          const minDate =lossDate || isoNDaysAgo(14);
           const maxDate = isoToday();
           error = `Η ημερομηνία εύρεσης είναι υποχρεωτική. Η ημερομηνία πρέπει να είναι μεταξύ ${minDate} και ${maxDate}`;
         }

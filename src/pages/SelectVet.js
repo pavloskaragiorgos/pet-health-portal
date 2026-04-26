@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
 import dayjs from "dayjs";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumps";
 import "./SelectVet.css";
 
@@ -42,13 +42,27 @@ const SelectVet = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const location = useLocation();
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState("top");
-
   const [availability, setAvailability] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [minRating, setMinRating] = useState("");
   const [service, setService] = useState("");
+
+  // Restore filters from navigation state if present
+  useEffect(() => {
+    if (location.state && location.state.__selectVetFilters) {
+      const f = location.state.__selectVetFilters;
+      if (typeof f.query === "string") setQuery(f.query);
+      if (typeof f.sortBy === "string") setSortBy(f.sortBy);
+      if (typeof f.availability === "string") setAvailability(f.availability);
+      if (typeof f.maxPrice === "string") setMaxPrice(f.maxPrice);
+      if (typeof f.minRating === "string") setMinRating(f.minRating);
+      if (typeof f.service === "string") setService(f.service);
+    }
+    // eslint-disable-next-line
+  }, []);
 
   const [loggedInUser, setLoggedInUser] = useState(null);
 
@@ -537,10 +551,21 @@ const SelectVet = () => {
                             className="sv-slot"
                             type="button"
                             onClick={() =>
-                              navigate(`/book-appointment/${v.id}`, {
-                                state: { start: s.startISO, service },
-                              })
-                            }
+                                navigate(`/book-appointment/${v.id}`, {
+                                  state: {
+                                    start: s.startISO,
+                                    service,
+                                    __selectVetFilters: {
+                                      query,
+                                      sortBy,
+                                      availability,
+                                      maxPrice,
+                                      minRating,
+                                      service,
+                                    },
+                                  },
+                                })
+                              }
                           >
                             <div className="sv-slotDate">{s.date}</div>
                             <div className="sv-slotTime">{s.time}</div>
@@ -549,7 +574,7 @@ const SelectVet = () => {
                       )}
                     </div>
 
-                    <button className="sv-showAll" type="button" onClick={() => navigate(`/book-appointment/${v.id}`, { state: { service } })}>
+                    <button className="sv-showAll" type="button" onClick={() => navigate(`/book-appointment/${v.id}`, { state: { service, __selectVetFilters: { query, sortBy, availability, maxPrice, minRating, service } } })}>
                       Εμφάνιση όλων
                     </button>
                   </div>

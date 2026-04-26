@@ -42,6 +42,8 @@ const Notifications = () => {
   const [alertMessage, setAlertMessage] = useState("");
   const [alertType, setAlertType] = useState("info");
 
+  const [cancelNote, setCancelNote] = useState("");
+
   // Helper function to show alerts
   const showAlert = (message, type = "info") => {
     setAlertMessage(message);
@@ -230,44 +232,47 @@ if (notification.type === 'appointment' && notification.appointmentId) {        
      setRejectionSuccess({ petName: notification.petName, finderName: notification.finderName });
   };
 
-  const createOwnerNotification = async (appointment, type, vet) => {
-    try {
-      const appDate = new Date(appointment.start).toLocaleDateString("el-GR");
-      let msg = "";
-      if (type === "approval") msg = `Το ραντεβού σας για ${appDate} επιβεβαιώθηκε.`;
-      if (type === "rejection") msg = `Το ραντεβού σας για ${appDate} απορρίφθηκε.`;
-
-      let targetUserId = appointment.userId || appointment.ownerId || null;
-      if (!targetUserId && appointment.ownerAFM) {
-        try {
-          const ures = await fetch(`${API_URL}/users?taxId=${appointment.ownerAFM}`);
-          if (ures.ok) {
-            const users = await ures.json();
-            if (users.length > 0) targetUserId = users[0].id;
-          }
-        } catch (e) {}
-      }
-      if (!targetUserId) targetUserId = String(appointment.ownerAFM || appointment.ownerId || appointment.userId || "");
-
-      const payload = {
-        userId: targetUserId,
-        vetId: vet?.taxId || vet?.id || null,
-        appointmentId: appointment.id,
-        type: type === "approval" ? "approval" : "rejection",
-        message: msg,
-        createdAt: new Date().toISOString(),
-        isRead: false
-      };
-
-      await fetch(`${API_URL}/notifications`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-    } catch (err) {
-      console.error(err);
+const createOwnerNotification = async (appointment, type, vet, note) => {
+  try {
+    const appDate = new Date(appointment.start).toLocaleDateString("el-GR");
+    let msg = "";
+    if (type === "approval") msg = `Το ραντεβού σας για ${appDate} επιβεβαιώθηκε.`;
+    if (type === "rejection") msg = `Το ραντεβού σας για ${appDate} απορρίφθηκε.`;
+    if (type === "rejection" && note && note.trim() !== "") {
+      msg += `\nΣημείωση κτηνιάτρου: ${note.trim()}`;
     }
-  };
+
+    let targetUserId = appointment.userId || appointment.ownerId || null;
+    if (!targetUserId && appointment.ownerAFM) {
+      try {
+        const ures = await fetch(`${API_URL}/users?taxId=${appointment.ownerAFM}`);
+        if (ures.ok) {
+          const users = await ures.json();
+          if (users.length > 0) targetUserId = users[0].id;
+        }
+      } catch (e) {}
+    }
+    if (!targetUserId) targetUserId = String(appointment.ownerAFM || appointment.ownerId || appointment.userId || "");
+
+    const payload = {
+      userId: targetUserId,
+      vetId: vet?.taxId || vet?.id || null,
+      appointmentId: appointment.id,
+      type: type === "approval" ? "approval" : "rejection",
+      message: msg,
+      createdAt: new Date().toISOString(),
+      isRead: false
+    };
+
+    await fetch(`${API_URL}/notifications`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.error(err);
+  }
+};
 
   const handleVetAcceptAppointment = async (notification, e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -293,24 +298,24 @@ if (notification.type === 'appointment' && notification.appointmentId) {        
     }
   };
 
-  const handleVetRejectAppointment = async (notification, e) => {
-    if (e && e.stopPropagation) e.stopPropagation();
-    if (!notification.appointmentId) return;
-    try {
-      const ares = await fetch(`${API_URL}/appointments/${notification.appointmentId}`);
-      if (!ares.ok) throw new Error("Appointment not found");
-      const appointment = await ares.json();
+const handleVetRejectAppointment = async (notification, e, note) => {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (!notification.appointmentId) return;
+  try {
+    const ares = await fetch(`${API_URL}/appointments/${notification.appointmentId}`);
+    if (!ares.ok) throw new Error("Appointment not found");
+    const appointment = await ares.json();
 
-      const dres = await fetch(`${API_URL}/appointments/${appointment.id}`, { method: "DELETE" });
-      if (dres.ok) {
-        await createOwnerNotification(appointment, "rejection", user);
-        await handleDelete(notification.id);
-      }
-    } catch (err) {
-      console.error(err);
-      showAlert("Σφάλμα κατά την απόρριψη.", "error");
+    const dres = await fetch(`${API_URL}/appointments/${appointment.id}`, { method: "DELETE" });
+    if (dres.ok) {
+      await createOwnerNotification(appointment, "rejection", user, note);
+      await handleDelete(notification.id);
     }
-  };
+  } catch (err) {
+    console.error(err);
+    showAlert("Σφάλμα κατά την απόρριψη.", "error");
+  }
+};
 
   const openRejectConfirm = (notification, e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -318,17 +323,18 @@ if (notification.type === 'appointment' && notification.appointmentId) {        
     setConfirmOpen(true);
   };
 
-  const onConfirmReject = async () => {
-    if (!confirmNotification) return;
-    try {
-      await handleVetRejectAppointment(confirmNotification);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setConfirmOpen(false);
-      setConfirmNotification(null);
-    }
-  };
+const onConfirmReject = async () => {
+  if (!confirmNotification) return;
+  try {
+    await handleVetRejectAppointment(confirmNotification, null, cancelNote);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setConfirmOpen(false);
+    setConfirmNotification(null);
+    setCancelNote("");
+  }
+};
 
   const getNotificationIcon = (type) => {
     switch (type) {
@@ -658,13 +664,24 @@ if (notification.type === 'appointment' && notification.appointmentId) {        
       )}
       <ConfirmationModal
         isOpen={confirmOpen}
-        onClose={() => { setConfirmOpen(false); setConfirmNotification(null); }}
+        onClose={() => { setConfirmOpen(false); setConfirmNotification(null); setCancelNote(""); }}
         onConfirm={onConfirmReject}
         title="Επιβεβαίωση Απόρριψης"
         message="Είστε {pronoun} ότι θέλετε να απορρίψετε το ραντεβού; Αυτό θα διαγράψει το ραντεβού και θα ειδοποιήσει τον ιδιοκτήτη."
         confirmLabel="Επιβεβαίωση"
         gender={user?.gender}
-      />
+      >
+        <div style={{ marginTop: 16 }}>
+          <label style={{ fontWeight: 500, display: "block", marginBottom: 6 }}>Σημείωση (προαιρετικό):</label>
+          <textarea
+            value={cancelNote}
+            onChange={e => setCancelNote(e.target.value)}
+            rows={3}
+            style={{ width: "96%", borderRadius: 6, border: "1px solid #ccc", padding: 8, resize: "vertical" }}
+            placeholder="Γράψτε ένα μήνυμα..."
+          />
+        </div>
+      </ConfirmationModal>
       <AlertModal 
         open={alertOpen} 
         message={alertMessage} 

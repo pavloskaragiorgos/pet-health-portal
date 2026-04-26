@@ -19,9 +19,6 @@ const Reviews = () => {
   const navigate = useNavigate();
   const navigationType = useNavigationType();
 
-
-
-
   useEffect(() => {
     const fetchReviews = async () => {
       try {
@@ -40,6 +37,11 @@ const Reviews = () => {
     };
     fetchReviews();
   }, [user, vetId]);
+
+  // --- Calculate Total Average Rating ---
+  const totalRating = reviews.length > 0 
+    ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
+    : 0;
 
   const sortedReviews = [...reviews].sort((a, b) => {
     switch (sortBy) {
@@ -71,10 +73,25 @@ const Reviews = () => {
       <header className="reviews-header">
         <div className="reviews-header-content">
           <div className="reviews-header-text">
-            <h1 style={{ textAlign: "left" }}>Αξιολογήσεις</h1>
+            <h1 style={{ textAlign: "left", marginBottom: "8px" }}>Αξιολογήσεις</h1>
+            
+            {/* --- Total Rating Display --- */}
+            {reviews.length > 0 && (
+              <div className="total-rating-summary" style={{ textAlign: "left", display: "flex", alignItems: "center", gap: "10px", color: "#555" }}>
+                <span style={{ fontSize: "1.2rem", fontWeight: "500" }}>Μέση βαθμολογία:</span>
+                <span style={{ fontSize: "1.5rem", fontWeight: "bold", color: "#1ec8bb" }}>
+                  {totalRating} / 5
+                </span>
+                <span style={{ fontSize: "1rem" }}>
+                  ({reviews.length} {reviews.length === 1 ? 'Αξιολόγηση' : 'Αξιολογήσεις'})
+                </span>
+              </div>
+            )}
+
           </div>
         </div>
       </header>
+      
       {vetId && (
         <div className="back-btn-row">
           <button className="back-btn" onClick={() => navigate(-1)}>

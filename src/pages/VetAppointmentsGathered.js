@@ -55,11 +55,16 @@ const getStatusColor = (status) => {
     }
 };
 
+// const isDatePast = (dateStr) => {
+//     const appDate = new Date(dateStr);
+//     const today = new Date();
+//     today.setHours(0, 0, 0, 0);
+//     return appDate < today;
+// };
 const isDatePast = (dateStr) => {
-    const appDate = new Date(dateStr);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return appDate < today;
+    const appDate = new Date(dateStr);
+    const now = new Date(); // Gets the exact current date and time
+    return appDate < now;
 };
 
 const VetAppointmentsGathered = () => {
@@ -75,6 +80,7 @@ const VetAppointmentsGathered = () => {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState(null); 
   const [targetApp, setTargetApp] = useState(null);
+  const [cancelNote, setCancelNote] = useState("");
   
   // AlertModal state
   const [alertOpen, setAlertOpen] = useState(false);
@@ -102,18 +108,29 @@ const VetAppointmentsGathered = () => {
   }, [navigate]);
 
   useEffect(() => {
-    let result = [...appointments];
+    // Create enriched appointments with calculated displayStatus
+    let result = appointments.map(app => {
+        const isPast = isDatePast(app.start);
+        const displayStatus = (isPast && app.status !== 'cancelled') ? 'passed' : app.status;
+        return { ...app, displayStatus };
+    });
+    
+    // Sort by date (newest first)
     result.sort((a, b) => new Date(b.start) - new Date(a.start));
 
+    // Filter by status and search
     result = result.filter(app => {
-        const isPast = isDatePast(app.start);
-        let effectiveStatus = app.status;
-        if (isPast && app.status !== 'cancelled') {
-            effectiveStatus = 'passed';
+        // When filtering by pending or confirmed, only show appointments with that exact displayStatus
+        if (filterStatus === "pending") {
+            if (app.displayStatus !== "pending"|| app.displayStatus=="passed") return false;
+        } else if (filterStatus === "confirmed") {
+            if (app.displayStatus !== "confirmed") return false;
+        } else if (filterStatus !== "all") {
+            // For other statuses
+            if (app.displayStatus !== filterStatus) return false;
         }
-        app.displayStatus = effectiveStatus; 
-
-        if (filterStatus !== "all" && effectiveStatus !== filterStatus) return false;
+        
+        // Filter by search query
         if (searchQuery.trim() !== "") {
             const query = searchQuery.trim();
             const chip = app.microchip || "";
@@ -140,11 +157,16 @@ const VetAppointmentsGathered = () => {
     }
   };
 
-  const createNotification = async (appointment, actionType) => {
+  const createNotification = async (appointment, actionType, note) => {
     const ownerIdentifier = appointment.ownerAFM || appointment.ownerId || appointment.userId;
     if (!ownerIdentifier) return;
 
     try {
+      // Get vet's gender from localStorage
+      const storedUser = JSON.parse(localStorage.getItem("mypet_user"));
+      const vetGender = storedUser?.gender || "male"; // Default to male
+      const vetPronoun = vetGender === "female" ? "την" : "τον";
+
       const appDate = new Date(appointment.start).toLocaleDateString("el-GR");
       let type = "";
       let message = "";
@@ -158,6 +180,10 @@ const VetAppointmentsGathered = () => {
       } else if (actionType === "cancel") {
         type = "cancelation";
         message = `Το ραντεβού σας για ${appDate} ακυρώθηκε.`;
+      }
+    
+      if ((actionType === "cancel" || actionType === "reject") && note && note.trim() !== "") {
+        message += `\nΣημείωση από ${vetPronoun} κτηνίατρο: ${note.trim()}`;
       }
 
       if (!type) return;
@@ -195,36 +221,40 @@ const VetAppointmentsGathered = () => {
   };
 
   // --- API LOGIC (Executes the change) ---
-  const handleAction = async (app, action) => {
+  const handleAction = async (app, action, note) => {
     try {
         if (action === "accept") {
-            const res = await fetch(`${API_URL}/appointments/${app.id}`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: "confirmed" })
-            });
-            if (res.ok) {
-                setAppointments(prev => prev.map(a => a.id === app.id ? { ...a, status: "confirmed" } : a));
-                await createNotification(app, "accept");
-            }
+          const res = await fetch(`${API_URL}/appointments/${app.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "confirmed" })
+          });
+          if (res.ok) {
+            setAppointments(prev => prev.map(a => a.id === app.id ? { ...a, status: "confirmed" } : a));
+            await createNotification(app, "accept");
+          }
         } 
         else if (action === "reject") {
-            const res = await fetch(`${API_URL}/appointments/${app.id}`, { method: "DELETE" });
-            if (res.ok) {
-                setAppointments(prev => prev.filter(a => a.id !== app.id));
-                await createNotification(app, "reject");
-            }
+          const res = await fetch(`${API_URL}/appointments/${app.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "cancelled" })
+          });
+          if (res.ok) {
+            setAppointments(prev => prev.map(a => a.id === app.id ? { ...a, status: "cancelled" } : a));
+            await createNotification(app, "reject", note);
+          }
         }
         else if (action === "cancel") {
-            const res = await fetch(`${API_URL}/appointments/${app.id}`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: "cancelled" })
-            });
-            if (res.ok) {
-                setAppointments(prev => prev.map(a => a.id === app.id ? { ...a, status: "cancelled" } : a));
-                await createNotification(app, "cancel");
-            }
+          const res = await fetch(`${API_URL}/appointments/${app.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "cancelled" })
+          });
+          if (res.ok) {
+            setAppointments(prev => prev.map(a => a.id === app.id ? { ...a, status: "cancelled" } : a));
+            await createNotification(app, "cancel", note);
+          }
         }
     } catch (err) {
         console.error(err);
@@ -247,8 +277,9 @@ const VetAppointmentsGathered = () => {
   // --- MODAL HANDLERS ---
   const handleConfirm = () => {
     if (targetApp && pendingAction) {
-        handleAction(targetApp, pendingAction);
+        handleAction(targetApp, pendingAction, cancelNote);
     }
+    setCancelNote("");
     closeModal();
   };
 
@@ -412,7 +443,20 @@ const VetAppointmentsGathered = () => {
             : "Είστε {pronoun} ότι θέλετε να ακυρώσετε το ραντεβού; Αυτό θα ειδοποιήσει τον ιδιοκτήτη."}
         confirmLabel="Επιβεβαίωση"
         gender={gender}
-      />
+      >
+        {(pendingAction === "cancel" || pendingAction === "reject") && (
+          <div style={{ marginTop: 16 }}>
+            <label style={{ fontWeight: 500, display: "block", marginBottom: 6 }}>Σημείωση (προαιρετικό):</label>
+            <textarea
+              value={cancelNote}
+              onChange={e => setCancelNote(e.target.value)}
+              rows={3}
+              style={{ width: "96%", borderRadius: 6, border: "1px solid #ccc", padding: 8, resize: "vertical" }}
+              placeholder="Γράψτε ένα μήνυμα..."
+            />
+          </div>
+        )}
+      </ConfirmationModal>
       <AlertModal 
         open={alertOpen} 
         message={alertMessage} 

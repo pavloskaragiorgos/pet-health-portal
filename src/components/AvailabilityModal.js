@@ -7,7 +7,8 @@ import { isoToday } from "../utils";
 
 const AvailabilityModal = ({ isOpen, onClose, onSave, initialDate, scheduleData }) => {
   const days = ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο", "Κυριακή"];
-  const hours = Array.from({ length: 14 }, (_, i) => `${String(i + 8).padStart(2, '0')}:00`);
+  const startHours = Array.from({ length: 14 }, (_, i) => `${String(i + 8).padStart(2, '0')}:00`);
+  const endHours = Array.from({ length: 15 }, (_, i) => `${String(i + 8).padStart(2, '0')}:00`);
 
   const defaultServices = { 
     vaccine: true, surgery: true, sterilization: true, checkup: true, exam: true 
@@ -57,7 +58,7 @@ const AvailabilityModal = ({ isOpen, onClose, onSave, initialDate, scheduleData 
       const next = { ...prev, [field]: value };
       if (field === 'startTime') {
         const minEnd = hourToMin(value) + 60; // require at least 1 hour later
-        const validEnds = hours.filter(h => hourToMin(h) >= minEnd);
+        const validEnds = endHours.filter(h => hourToMin(h) >= minEnd);
         if (validEnds.length === 0) {
           next.endTime = value;
         } else if (!validEnds.includes(next.endTime)) {
@@ -227,7 +228,7 @@ const AvailabilityModal = ({ isOpen, onClose, onSave, initialDate, scheduleData 
                   <label>{mode === 'remove' ? 'Ώρα αφαίρεσης από:' : 'Ώρα έναρξης:'}</label>
                   <div className="select-wrapper">
                     <select value={formData.startTime} onChange={(e) => handleChange("startTime", e.target.value)} className="modal-select">
-                      {hours.map((hour) => <option key={hour} value={hour}>{hour}</option>)}
+                      {startHours.map((hour) => <option key={hour} value={hour}>{hour}</option>)}
                     </select>
                     <MdKeyboardArrowDown className="select-icon" size={20} />
                   </div>
@@ -236,7 +237,7 @@ const AvailabilityModal = ({ isOpen, onClose, onSave, initialDate, scheduleData 
                   <label>{mode === 'remove' ? 'Ώρα αφαίρεσης έως:' : 'Ώρα λήξης:'}</label>
                   <div className="select-wrapper">
                     <select value={formData.endTime} onChange={(e) => handleChange("endTime", e.target.value)} className="modal-select">
-                      {hours.filter(h => hourToMin(h) >= hourToMin(formData.startTime) + 60).map((hour) => <option key={hour} value={hour}>{hour}</option>)}
+                      {endHours.filter(h => hourToMin(h) >= hourToMin(formData.startTime) + 60).map((hour) => <option key={hour} value={hour}>{hour}</option>)}
                     </select>
                     <MdKeyboardArrowDown className="select-icon" size={20} />
                   </div>

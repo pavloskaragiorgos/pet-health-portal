@@ -454,7 +454,7 @@ const HealthBooklet = () => {
             >
               {pets.map(pet => (
                 <option key={pet.id} value={pet.id}>
-                  {pet.name} ({pet.type})
+                  {pet.name} ({pet.species})
                 </option>
               ))}
             </select>

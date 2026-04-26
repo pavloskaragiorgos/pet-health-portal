@@ -3,7 +3,7 @@
   border-bottom: 1px solid #e5e5e5;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1500;
 }
 
 .NavBar-container {
@@ -103,7 +103,7 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 1002;
+  z-index: 1500;
   max-height: 400px;
   overflow-y: auto;
   animation: searchDropdownFadeIn 0.15s ease;
@@ -249,7 +249,7 @@
   transform: translateY(-6px);
   transition: 0.15s ease;
 
-  z-index: 1000;
+  z-index: 1500;
 }
 
 
@@ -327,7 +327,7 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 1001;
+  z-index: 1500;
   min-width: 180px;
   max-width: 280px;
   animation: userMenuFadeIn 0.15s ease;

@@ -51,7 +51,7 @@ const statusTranslations = {
   confirmed: "Επιβεβαιωμένο",
   pending: "Σε εκκρεμότητα",
   cancelled: "Ακυρωμένο",
-  passed: "Ολοκληρωμένο",
+  passed: "Περασμένο",
   rejected: "Ακυρωμένο"
 };
 const getServiceIcon = (service) => {
@@ -207,7 +207,7 @@ const [appointments, setAppointments] = useState([]);
   };
 
   // --- HANDLE APPOINTMENT ACTIONS (Accept, Reject, Cancel) ---
-  const handleCardAction = async (action) => {
+  const handleCardAction = async (action, note) => {
     if (!selectedAppointment) return;
     const appId = selectedAppointment.id;
 
@@ -221,29 +221,25 @@ const [appointments, setAppointments] = useState([]);
         });
 
         if (res.ok) {
-          // Update local list: Find the item and change status to 'confirmed'
           setAppointments(prev => prev.map(app => 
             app.id === appId ? { ...app, status: "confirmed" } : app
           ));
           await createNotification(selectedAppointment, "accept");
-          setSelectedAppointment(null); // Close the popup
+          setSelectedAppointment(null);
         }
       } 
-      
       // 2. REJECT: Pending -> Delete (Disappear)
       else if (action === "reject") {
         const res = await fetch(`${API_URL}/appointments/${appId}`, {
-          method: "DELETE" // Removes it from the database
+          method: "DELETE"
         });
 
         if (res.ok) {
-          // Update local list: Filter out the deleted item
           setAppointments(prev => prev.filter(app => app.id !== appId));
-          await createNotification(selectedAppointment, "reject");
-          setSelectedAppointment(null); // Close the popup
+          await createNotification(selectedAppointment, "reject", note);
+          setSelectedAppointment(null);
         }
       }
-
       // 3. CANCEL: Confirmed -> Cancelled
       else if (action === "cancel") {
         const res = await fetch(`${API_URL}/appointments/${appId}`, {
@@ -253,15 +249,13 @@ const [appointments, setAppointments] = useState([]);
         });
 
         if (res.ok) {
-          // Update local list: Find item and change status to 'cancelled'
           setAppointments(prev => prev.map(app => 
             app.id === appId ? { ...app, status: "cancelled" } : app
           ));
-          await createNotification(selectedAppointment, "cancel");
-          setSelectedAppointment(null); // Close the popup
+          await createNotification(selectedAppointment, "cancel", note);
+          setSelectedAppointment(null);
         }
       }
-      
       // 4. RESTORE (Optional: if you want to allow un-cancelling later)
       else if (action === "restore-slot") {
          const res = await fetch(`${API_URL}/appointments/${appId}`, {
@@ -271,7 +265,6 @@ const [appointments, setAppointments] = useState([]);
          });
 
          if (res.ok) {
-            // Remove it from the list so the slot appears empty/green again
             setAppointments(prev => prev.filter(app => app.id !== appId));
             setSelectedAppointment(null); 
          }
@@ -423,7 +416,7 @@ const [appointments, setAppointments] = useState([]);
     return date < today;
   };
   // --- HELPER: CREATE NOTIFICATION ---
-const createNotification = async (appointment, actionType) => {
+const createNotification = async (appointment, actionType, note) => {
   // Ensure we have some identifier for the owner (ownerAFM / ownerId / userId)
   const ownerIdentifier = appointment.ownerAFM || appointment.ownerId || appointment.userId;
   if (!ownerIdentifier) {
@@ -432,6 +425,11 @@ const createNotification = async (appointment, actionType) => {
   }
 
   try {
+    // Get vet's gender from localStorage
+    const storedUser = JSON.parse(localStorage.getItem("mypet_user"));
+    const vetGender = storedUser?.gender || "male"; // Default to male
+    const vetPronoun = vetGender === "female" ? "την" : "τον";
+
     const appDate = new Date(appointment.start).toLocaleDateString("el-GR");
     let type = "";
     let message = "";
@@ -442,9 +440,15 @@ const createNotification = async (appointment, actionType) => {
     } else if (actionType === "reject") {
       type = "rejection";
       message = `Το ραντεβού σας για ${appDate} απορρίφθηκε.`;
+      if (note && note.trim()) {
+        message += `\n\nΣημείωση από ${vetPronoun} κτηνίατρο: ${note.trim()}`;
+      }
     } else if (actionType === "cancel") {
       type = "cancelation";
       message = `Το ραντεβού σας για ${appDate} ακυρώθηκε.`;
+      if (note && note.trim()) {
+        message += `\n\nΣημείωση από ${vetPronoun} κτηνίατρο: ${note.trim()}`;
+      }
     }
 
     if (!type) return;
@@ -836,11 +840,13 @@ const isTimeOverlapping = (baseStart, baseEnd, targetStart, targetEnd) => {
   // --- RENDER CALENDARS ---
   // --- NEW: CALCULATE CAPACITY FOR A SPECIFIC DAY ---
   const getDayStatus = (date) => {
-    // 1. Filter appointments for this specific day
+    // 1. Filter appointments for this specific day (excluding passed appointments)
     const dateStr = date.toLocaleDateString("en-CA");
     const dayAppointments = appointments.filter(app => {
         const appDate = new Date(app.start);
-        return appDate.toLocaleDateString("en-CA") === dateStr && app.status !== 'cancelled';
+        const isPast = isDatePast(appDate);
+        // Only count non-cancelled and non-past appointments for current occupancy
+        return appDate.toLocaleDateString("en-CA") === dateStr && app.status !== 'cancelled' && !isPast;
     });
 
     const bookedCount = dayAppointments.length;
@@ -892,7 +898,7 @@ const isTimeOverlapping = (baseStart, baseEnd, targetStart, targetEnd) => {
     const percentage = bookedCount / availableSlots;
 
     if (percentage >= 1) return "none"; // 100% Full -> Red
-    if (percentage >= 0.7) return "low"; // 70%+ Full -> Orange
+    if (percentage >= 0.65) return "low"; // 70%+ Full -> Orange
     return "high"; // < 70% -> Green
   };
 
@@ -1091,7 +1097,7 @@ const isTimeOverlapping = (baseStart, baseEnd, targetStart, targetEnd) => {
       { type: "confirmed", label: "Επιβεβαιωμένο", color: "#1ec8bb" }, 
       { type: "pending", label: "Σε εκκρεμότητα", color: "#f39146" }, 
       { type: "cancelled", label: "Ακυρωμένο", color: "#a58586" },
-      { type: "passed", label: "Ολοκληρωμένο", color: "#999999" }     
+      { type: "passed", label: "Περασμένο", color: "#999999" }     
     ];
 
     const appointmentGroups = [

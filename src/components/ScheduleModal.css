@@ -1,0 +1,386 @@
+/* --- MODAL BASE --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-container {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 600px;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid #a0cce3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh; 
+}
+
+.modal-container.schedule-modal-large {
+  width: 700px;
+  max-width: 95%;
+}
+
+/* --- HEADER --- */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #555;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+}
+
+.modal-close-btn:hover {
+  color: #333;
+}
+
+/* --- TABS --- */
+.schedule-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.schedule-tab {
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  position: relative;
+  margin-bottom: -10px;
+}
+
+.schedule-tab:hover {
+  color: #666;
+}
+
+.schedule-tab.active {
+  color: #1ec8bb;
+  border-bottom-color: #1ec8bb;
+  font-weight: 700;
+}
+
+/* Visual cue for completed days - just change text color if needed, no dots */
+.schedule-tab.completed {
+  color: #555;
+}
+
+/* --- FORM LAYOUT --- */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Ensure form takes up space */
+  min-height: 350px; /* Adjust based on your form's average height */
+  overflow-y: auto; 
+  padding-right: 5px; 
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #666;
+  font-size: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 30px;
+}
+
+/* --- STATUS SELECTION (RADIO PILLS) --- */
+.status-selection {
+  margin-bottom: 10px;
+}
+
+.section-label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.radio-group-status {
+  display: flex;
+  gap: 15px;
+}
+.radio-pill input[type="radio"] {
+  margin-right: 8px;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  border:0 !important;
+  accent-color: #1ba153;
+}
+
+.radio-pill input {
+  margin-right: 8px;
+}
+
+.radio-pill:hover {
+  border-color: #bbb;
+  color: #333;
+}
+
+/* Selected States - NO BACKGROUND */
+.radio-pill.selected-open {
+  background-color: transparent; 
+  color: #1ec848;
+  font-weight: 600;
+  border: 0px !important;
+}
+
+.radio-pill.selected-closed {
+  background-color: transparent; 
+  border-color: #751a22;
+  color: #9c252f;
+  font-weight: 700;
+  border-width: 2px;
+}
+ .radio-pill.selected-closed input[type="radio"] {
+    accent-color: #a58586;
+}
+
+/* --- FORM CONTENT VISIBILITY --- */
+.form-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.3s ease;
+  /* Crucial: Reserve space so modal doesn't shrink when this is empty/hidden */
+  min-height: 200px; 
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- INPUTS & SELECTS --- */
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.modal-select {
+  width: 100%;
+  padding: 10px;
+  padding-right: 30px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #f0f0f0;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.select-icon {
+  position: absolute;
+  right: 10px;
+  color: #666;
+  pointer-events: none;
+}
+
+/* Checkbox Group */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: #1ec8bb;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* --- DISPLAY MODE --- */
+.display-mode-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 0;
+  min-height: 200px;
+}
+
+.display-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #ddd;
+  padding-bottom: 15px;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-badge.open {
+  background-color: rgba(30, 200, 187, 0.15);
+  color: #1ec8bb;
+}
+
+.status-badge.closed {
+  background-color: #f0f0f0;
+  color: #777;
+}
+
+.edit-btn {
+  background: none;
+  border: 1px solid #1ec8bb;
+  color: #1ec8bb;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #1ec8bb;
+  color: white;
+}
+
+.display-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  
+}
+
+.display-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #444;
+  border-bottom: 1px dashed #ddd;
+  padding-bottom: 15px;
+}
+
+.display-row.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.display-label {
+  font-weight: 700;
+  color: #555;
+  min-width: 100px;
+}
+
+.display-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.tag {
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #555;
+}
+
+.display-closed-msg {
+  color: #888;
+  font-style: italic;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* --- FOOTER & BUTTONS --- */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.modal-submit-btn {
+  background-color: #ccc;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.modal-submit-btn.valid {
+  background-color: #1ec8bb;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 200, 187, 0.3);
+}
+
+.modal-submit-btn.valid:hover {
+  background-color: #17a89e;
+  transform: translateY(-1px);
+}

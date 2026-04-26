@@ -1,0 +1,432 @@
+/* Edit Profile Page */
+.EditProfile-page {
+  padding: 0;
+}
+
+.EditProfile-loading {
+  text-align: center;
+  padding: 60px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Success Message */
+.EditProfile-success {
+  text-align: center;
+  padding: 80px 40px;
+  background: #f0fff4;
+  border-radius: 12px;
+  margin: 40px 0;
+}
+
+.EditProfile-success i {
+  font-size: 64px;
+  color: #1ec8bb;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.EditProfile-success h2 {
+  color: #1ec8bb;
+  margin-bottom: 10px;
+}
+
+.EditProfile-success p {
+  color: #666;
+  margin: 5px 0;
+}
+
+/* Header */
+.EditProfile-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: #1ec8bb;
+  border-radius: 12px;
+  padding: 20px 30px;
+  margin-bottom: 30px;
+}
+
+.EditProfile-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.EditProfile-header-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.EditProfile-header-icon span {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1ec8bb;
+}
+
+.EditProfile-header-text {
+  color: white;
+}
+
+.EditProfile-header-text h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Form */
+.EditProfile-form {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.EditProfile-form-section {
+  margin-bottom: 30px;
+}
+
+.EditProfile-form-section h3 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1ec8bb;
+}
+
+.EditProfile-form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.EditProfile-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.EditProfile-form-group label i {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #999;
+}
+
+.EditProfile-form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.EditProfile-form-group input:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.EditProfile-form-group input.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+.EditProfile-form-group input.disabled {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.EditProfile-gender-display {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: #f5f5f5;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+/* Field Error */
+.EditProfile-field-error {
+  display: block;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.EditProfile-field-error i {
+  margin-left: 4px;
+}
+
+/* Location Autocomplete */
+.EditProfile-location-wrapper {
+  position: relative;
+}
+
+.EditProfile-location-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.EditProfile-location-loading {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1ec8bb;
+}
+
+.EditProfile-location-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.EditProfile-location-suggestions li {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.EditProfile-location-suggestions li:last-child {
+  border-bottom: none;
+}
+
+.EditProfile-location-suggestions li:hover {
+  background: #f5f5f5;
+}
+
+.EditProfile-location-suggestions li i {
+  color: #1ec8bb;
+  margin-top: 3px;
+}
+
+.EditProfile-location-suggestions li span {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* Form Actions */
+.EditProfile-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.EditProfile-btn-clear {
+  padding: 12px 20px;
+  border: 1px solid #ff6b6b;
+  background: white;
+  color: #ff6b6b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.EditProfile-btn-clear:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+.EditProfile-btn-submit {
+  flex: 1;
+  padding: 12px 20px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: auto;
+  transition: background 0.2s;
+}
+
+.EditProfile-btn-submit:hover {
+  background: #17b3a7;
+}
+
+.EditProfile-btn-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Select dropdown */
+.EditProfile-form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+.EditProfile-form-group select:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.EditProfile-form-group select.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+/* Experience Inputs Group */
+.EditProfile-form-experience-group .EditProfile-experience-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.EditProfile-form-experience-group input {
+  width: 100%;
+}
+
+.EditProfile-form-experience-group select {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .EditProfile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .EditProfile-header-content {
+    flex-direction: column;
+  }
+
+  .EditProfile-form {
+    padding: 20px;
+  }
+
+  .EditProfile-form-actions {
+    flex-direction: column;
+  }
+
+  .EditProfile-btn-clear {
+    justify-content: center;
+  }
+}
+
+/* My Profile Page */
+/* Responsive adjustment for MyProfile ReadOnly fields */
+@media (max-width: 768px) {
+  .EditProfile-form-section > div {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Reset span for full width items on mobile */
+  .PetRecordForm-field[style*="span 2"] {
+    grid-column: span 1 !important;
+  }
+}
+
+/* Add/Update in EditProfile.css */
+
+/* Top Cancel Button */
+.EditProfile-btn-cancel {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+  min-width: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: background-color 0.2s ease; /* Smooth transition */
+}
+.EditProfile-btn-cancel:hover {
+  background-color: #b60202;
+}
+
+/* Specific styling for the Undo/Revert button */
+.EditProfile-btn-undo {
+  padding: 12px 20px;
+  background: #533d3f;
+  color: white;
+  border: 1px solid #533d3f;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.EditProfile-btn-undo:hover {
+  background: #3a2b2c;
+  color: white;
+}
+
+/* Generic Disabled State for buttons */
+button:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+/* Update header layout to accommodate the button */
+.EditProfile-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%; /* Ensure it takes full width */
+}

@@ -1,0 +1,738 @@
+/* --- EXISTING STYLES (Keep existing container styles) --- */
+.vet-appointments {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  padding: 20px;
+  overflow: auto;
+}
+
+.appointments-container {
+  display: flex;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* --- LEFT PANEL --- */
+.appointments-left-panel {
+  width: 300px;
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: fit-content;
+}
+
+/* --- SMALL CALENDAR HEADER --- */
+.calendar-header-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.calendar-month-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.calendar-nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.calendar-nav-btn:hover {
+  color: #333;
+}
+
+/* --- WEEKDAYS & GRID --- */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  font-weight: 500;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 8px;
+}
+
+.calendar-day-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-day {
+    width: 28px;       /* Smaller fixed width */
+    height: 28px;      /* Smaller fixed height to make it square */
+    line-height: 28px; /* Center text vertically */
+    font-size: 13px;   /* Smaller text */
+    border-radius: 6px; /* Slight radius makes it a "soft square" */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    /* transition and other base styles remain the same */
+}
+.calendar-day::after {
+    bottom: 2px;       /* Move dot up slightly */
+    width: 4px;
+    height: 4px;
+}
+
+/* Availability Colors */
+.calendar-day.high { background-color: #f7f3d5; }
+.calendar-day.low { background-color: #ebdcc1; }
+.calendar-day.none { background-color: #e8caca; color: #666; }
+
+/* Selected State */
+.calendar-day.selected {
+  border: 2px solid #1ec8bb;
+  font-weight: 700;
+}
+
+.calendar-day:hover:not(.selected) {
+  filter: brightness(0.95);
+}
+
+/* --- MINI LEGEND --- */
+.calendar-mini-legend {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mini-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.high { background-color: #f7f3d5; }
+.dot.low { background-color: #ebdcc1; }
+.dot.none { background-color: #e8caca; }
+
+
+/* --- TOOLBAR (Filter & Search) --- */
+.appointments-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+/* Common style for Pill wrappers */
+.toolbar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  border-radius: 20px; /* Pill shape */
+  padding: 0 12px;
+  height: 36px;
+}
+
+/* Notifications button in toolbar */
+.notifications-btn {
+  margin-left: 12px;
+  background: #d1cf45e8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-left: auto; /* Push to the far right */
+}
+
+.notifications-btn:hover {
+  background: #c0be43e8;
+}
+
+/* -- FILTER DROPDOWN -- */
+.filter-wrapper {
+  min-width: 160px;
+   position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 10px; /* Pill shape */
+  padding: 0 12px;
+  height: 36px;
+}
+.schedule-btn {
+  padding: 8px 20px;
+  background-color: #1ec8bb; /* Turquoise color to match theme */
+  color: white;
+  border: none;
+  border-radius: 10px; 
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+  margin-left: auto ;
+}
+.reschedule-btn {
+  padding: 8px 20px;
+  background-color: #1ec8bb; /* Turquoise color to match theme */
+  color: white;
+  border: none;
+  border-radius: 10px; 
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+  margin-left: auto !important;
+}
+
+.schedule-btn:hover {
+  background-color: #17a89e; /* Slightly darker on hover */
+}
+
+.custom-select {
+  appearance: none; /* Remove default arrow */
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  width: 100%;
+  height: 100%;
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  padding-left: 4px; /* Space for the custom arrow */
+  padding-right: 20px;  /* Space for the custom arrow */
+  outline: none;
+}
+
+.select-arrow-icon {
+  position: absolute;
+  right: 10px;
+  color: #666;
+  pointer-events: none; /* Let click pass through to select */
+}
+
+/* -- SEARCH INPUT -- */
+.search-wrapper {
+  flex: 1; /* Takes available width if needed, or set fixed width */
+  max-width: 300px;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  flex: 1; 
+  min-width: 0; /* Prevents flexbox overflow */
+  height: 100%;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.search-icon {
+  color: #666;
+  margin-left: 8px;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0; /* Prevents the icon from getting squashed */
+}
+
+
+
+
+/* --- RIGHT PANEL --- */
+.appointments-right-panel {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-date-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-left: 38px;
+}
+
+.date-icon { color: #1ec8bb; 
+  vertical-align: -3px;
+  padding-right: 3px;
+}
+
+.selected-date-info h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+  text-transform: capitalize;
+}
+
+/* --- WEEKLY CALENDAR --- */
+.weekly-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.week-header {
+  margin-bottom: 0;
+ 
+}
+
+/* Flex container to hold: [Arrow] [Grid Header] [Arrow] */
+.week-header-flex {
+  display: flex;
+  align-items: stretch; /* Stretch so arrows match header height */
+  gap: 10px; /* Space between arrows and grid */
+}
+
+/* Style for side arrows */
+.calendar-nav-btn.side-arrow {
+  width: 28px; /* Reduced from 32px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* Changed from #f9f9f9 to transparent */
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: #999; /* Slightly lighter default color */
+  flex-shrink: 0;
+  transition: color 0.2s ease; /* Smooth transition for color change */
+  padding: 0; /* Ensure no extra padding */
+}
+
+.calendar-nav-btn.side-arrow:hover {
+  background: #f0f0f0;
+  color: #1ec8bb;
+}
+
+/* The header grid row */
+.week-days-row {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 0px;
+  background: #eee;
+  padding: 0px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 1; /* Take up remaining space between arrows */
+}
+
+.time-column-header {
+  background: #f9f9f9;
+}
+
+.week-day-header {
+  background: #f9f9f9;
+  padding: 12px 8px;
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+
+.week-day-header:last-child {
+  border-right: none;
+}
+
+/* TODAY HEADER */
+.week-day-header.today-header {
+  background-color: rgba(30, 200, 187, 0.15); 
+  color: #1ec8bb;
+  border-bottom: 3px solid #1ec8bb; 
+  border-left: 1px solid rgba(30, 200, 187, 0.3);
+  border-right: 1px solid rgba(30, 200, 187, 0.3);
+  box-sizing: border-box;
+}
+
+.week-day-header.today-header .day-name,
+.week-day-header.today-header .day-date {
+  color: #1ec8bb;
+}
+
+/* --- THE GRID BODY --- */
+.week-grid {
+  display: flex;
+  gap: 0px !important;
+  flex-direction: column;
+  /* flex: 1; */
+  border-radius: 0px;
+  overflow: hidden;
+  /* CRITICAL: Add margin to match the arrows + gap (28px arrow + 10px gap = 38px) */
+  margin-left: 38px;
+  margin-right: 38px;
+  margin-top: 0px;
+  border-bottom: none;
+}
+
+.time-slot {
+  display: grid;
+  border: none;
+  /* Exactly matches .week-days-row columns */
+  grid-template-columns: 60px repeat(7, 1fr); 
+  min-height: 45px;
+  margin-bottom: 0px !important;
+  margin-top: 0px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 4px !important;
+}
+
+.time-label {
+  background: #f9f9f9;
+  padding: 0px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #999;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #eee;
+  
+  border-bottom: 0.2px solid #1ec8ba6c !important;
+  border-top: 0.2px solid #1ec8ba6c !important;
+  box-sizing: border-box;
+}
+
+.appointment-cell {
+  background: #fafafa;
+  border-right: 1px solid #eee;
+  padding: 0;
+  position: relative;
+  border-bottom: 0.2px solid #1ec8ba6c !important;
+  border-top: 0.2px solid #1ec8ba6c !important;
+  
+  transition: background 0.2s;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.appointment-cell:hover {
+  background: #f0f0f0;
+  
+}
+
+/* TODAY COLUMN BODY */
+.appointment-cell.today-cell {
+  background-color: rgba(30, 200, 187, 0.05);
+  border-left: 2px solid rgba(30, 200, 187, 0.3);
+  border-right: 2px solid rgba(30, 200, 187, 0.3);
+  border-top: none;
+  border-bottom: none;
+  box-sizing: border-box;
+}
+
+/* Continuous Line Logic: Only Top cell gets Top border, Bottom cell gets Bottom border */
+.appointment-cell.today-cell.today-top {
+  /* No top border needed if it visually connects to header, 
+     but adding 0px top to be explicit */
+  border-top: 0; 
+}
+
+.appointment-cell.today-cell.today-bottom {
+  border-bottom: 2px solid rgba(30, 200, 187, 0.3);
+  border-radius: 0 0 8px 8px;
+}
+
+/* --- LEGEND --- */
+
+
+.legend-content {
+  display: flex;
+  gap: 60px;
+}
+
+.legend-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-actions {
+  margin-left: auto;
+  /* MOVED BUTTON UP: Negative margin pulls it up relative to the aligned bottom */
+  margin-bottom: 20px; 
+}
+
+
+/* --- LEGEND SECTION --- */
+.appointments-legend {
+  display: flex;
+  justify-content: space-between; /* Pushes children apart */
+  align-items: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.legend-content {
+  display: flex;
+  gap: 60px;
+}
+
+.legend-actions {
+  margin-left: auto; /* Pushes the button group to the far right */
+}
+
+.legend-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+.status-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-icon-plain {
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  white-space: nowrap;
+}
+
+/* Prevent the status column labels from wrapping (keep phrases like "Σε εκκρεμότητα" on one line) */
+.legend-content > .legend-column:first-child .legend-label {
+  white-space: nowrap;
+}
+
+/* Two-column legend support: split appointment types into two subcolumns */
+
+.legend-column.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: flex-start;
+  width: auto;
+}
+
+.legend-subcolumn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Allow labels to wrap if they're long, but keep icon and label on the same line */
+.legend-item .legend-label {
+  white-space: normal;
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .legend-column.two-columns {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.add-slot-btn {
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.add-slot-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.surgery-svg path {
+  fill: #555;
+}
+
+
+
+/* Ensure the cell is relative so the button positions correctly */
+.appointment-cell {
+    /* Existing styles... */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.appointment-entry-btn {
+    width: 90%;
+    height: 90%;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, filter 0.2s;
+    z-index: 5; /* Ensure it sits on top of the green background */
+}
+.appointment-entry-btn-passed {
+    width: 90%;
+    height: 90%;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, filter 0.2s;
+    z-index: 5; /* Ensure it sits on top of the green background */
+    /* color:#666; */
+    filter: grayscale(0.9) opacity(0.8);
+}
+
+.appointment-entry-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* If multiple appointments are in one slot, stack them or shrink them */
+/* Simple grid for multiple items */
+.appointment-cell:has(> .appointment-entry-btn:nth-child(2)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+
+
+
+
+
+
+
+.appointment-cell.available-slot {
+  background-color: rgba(30, 200, 81, 0.15); /* Light turquoise/green tint */
+  border-left: 1px solid rgba(30, 200, 187, 0.1);
+  border-right: 1px solid rgba(30, 200, 187, 0.1);
+}
+
+/* Ensure today's highlight still looks good on top */
+.appointment-cell.today-cell.available-slot {
+  background-color: rgba(30, 200, 187, 0.25); /* Slightly darker for today */
+}
+
+/* --- PAST DAYS STYLING --- */
+
+/* Small Calendar Past Days */
+.calendar-day.past-day {
+  background-color: #f0f0f0 !important;
+  color: #ccc !important;
+  /* cursor: not-allowed; */
+  /* border-bottom: 1px solid  #17a89e; */
+  pointer-events: none; /* Disables clicking */
+}
+
+/* Weekly Header Past Days */
+.week-day-header.past-header {
+  background-color: #e0e0e0;
+  color: #999;
+  border-right: 1px solid #d0d0d0;
+}
+
+.week-day-header.past-header .day-name,
+.week-day-header.past-header .day-date {
+  color: #999;
+}
+
+/* Weekly Grid Past Slots */
+.appointment-cell.past-slot {
+  background-color: #f4f4f4;
+  cursor: default;
+  /* border-bottom: 1px solid #17a89e !important; */
+  /* pointer-events: none; */
+}
+
+/* Ensure buttons inside past slots are still somewhat visible but look "historical" */
+.appointment-cell.past-slot .appointment-entry-btn {
+  filter: grayscale(0.6) opacity(0.8);
+}

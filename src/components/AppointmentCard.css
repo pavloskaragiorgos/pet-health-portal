@@ -1,0 +1,233 @@
+.appointment-card {
+  position: absolute;
+  z-index: 1000;
+  width: 320px;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  font-family: inherit;
+}
+
+/* --- THEME VARIANTS (Backgrounds & Borders) --- */
+
+/* Confirmed (Turquoise) */
+.card-confirmed {
+  border: 2px solid #1ec8bb;
+  background-color: #f7fdfd; 
+}
+.card-confirmed .app-card-close { color: #555; }
+
+/* Pending (Orange) */
+.card-pending {
+  border: 2px solid #f39146;
+  background-color: #fdfaf7;
+}
+
+/* Cancelled (Brown/Red) */
+.card-cancelled {
+  border: 2px solid #a58586;
+  background-color: #fcf8f8;
+}
+
+/* Passed (Gray) */
+.card-passed {
+  border: 2px solid #ccc; 
+  background-color: #f5f5f5; 
+  color: #777; 
+}
+
+/* --- HEADER --- */
+.app-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.app-card-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+}
+
+.app-card-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+}
+
+.app-card-close:hover {
+  color: #333;
+}
+
+.app-card-divider {
+  height: 1px;
+  background-color: rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+}
+
+/* --- BODY --- */
+.app-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777;
+}
+
+.app-icon {
+  font-size: 16px;
+}
+
+.app-info-group {
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-info-group p {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+}
+
+/* --- DYNAMIC TEXT COLORS --- */
+
+/* 1. Default Color (Turquoise) for both Info Groups and Purpose Row */
+.app-info-group strong,
+.app-purpose-row strong {
+  font-weight: 600;
+  color: #1ec8bb; /* Default */
+}
+
+/* 2. Confirmed (Turquoise) */
+.card-confirmed .app-info-group strong,
+.card-confirmed .app-purpose-row strong {
+    color: #1ec8bb; 
+}
+
+/* 3. Pending (Orange) */
+.card-pending .app-info-group strong,
+.card-pending .app-purpose-row strong {
+    color: #f39146; 
+}
+
+/* 4. Cancelled (Brown) */
+.card-cancelled .app-info-group strong,
+.card-cancelled .app-purpose-row strong {
+    color: #a58586; 
+}
+
+/* 5. Passed (Gray) */
+.card-passed .app-info-group strong,
+.card-passed .app-purpose-row strong {
+    color: #999999; 
+}
+
+/* Purpose Row Icon colors should match too */
+.app-purpose-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.app-type-icon {
+  display: flex;
+  align-items: center;
+}
+
+.app-status-row {
+  margin-top: 4px;
+}
+
+/* --- FOOTER / ACTIONS --- */
+.app-card-footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-action:hover {
+  transform: translateY(-3px) scale(1.01);
+  filter: brightness(1.02);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.btn-action:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.btn-red {
+  background-color: #e06662;
+}
+.btn-red:hover {
+  background-color: #d03631;
+  box-shadow: 0 8px 22px rgba(201,48,44,0.18);
+}
+.card-confirmed .btn-red { background-color: #d66f6f; }
+.card-confirmed .btn-red:hover { background-color: #c75b5b; }
+
+.btn-green {
+  background-color: #75cc8b; /* make base green more vivid */
+}
+.btn-green:hover {
+  background-color: #32a44e;
+  box-shadow: 0 8px 22px rgba(47,143,71,0.18);
+}
+
+/* Cancelled Specific Layout */
+.cancel-actions-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.cancel-question {
+  margin: 0;
+  font-size: 13px;
+  color: #d9534f;
+  font-weight: 600;
+}
+
+.cancel-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Passed Text Styling */
+.passed-text {
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    color: #777;
+    margin-top: 5px;
+    display: block;
+}

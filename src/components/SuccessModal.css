@@ -1,0 +1,73 @@
+.sm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99999; /* ΠΑΝΩ από όλα */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.sm-card {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: sm-pop 0.14s ease-out;
+}
+
+@keyframes sm-pop {
+  from { transform: translateY(10px) scale(0.98); opacity: 0.7; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.sm-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 200, 187, 0.16);
+  color: #1ec8bb;
+  font-weight: 900;
+  font-size: 26px;
+  border: 1px solid rgba(30, 200, 187, 0.25);
+}
+
+.sm-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #1f2d36;
+}
+
+.sm-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #2a3a44;
+  opacity: 0.95;
+}
+
+.sm-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.sm-btn {
+  border: none;
+  background: #1ec8bb;
+  color: #fff;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sm-btn:hover {
+  filter: brightness(0.95);
+}

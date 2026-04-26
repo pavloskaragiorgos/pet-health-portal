@@ -1,0 +1,105 @@
+.Footer-wrapper {
+  margin-top: auto;
+  background: #1a1a1a; 
+  color: #ffffff;
+}
+
+.Footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.Footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1.2fr 1.2fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.Footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.Footer-logo {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.4px;
+  margin-bottom: 16px;
+  color: #1ec8bb;
+  text-decoration: none;
+}
+
+.Footer-logo:hover {
+  color: #ffffff;
+}
+
+
+.Footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.Footer-social {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.Footer-social:hover {
+  color: #1ec8bb;
+}
+
+
+.Footer-title {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 14px;
+  color: #1ec8bb;
+  text-decoration: none;
+  display: block;
+}
+
+.Footer-title:hover {
+  color: #ffffff;
+}
+
+.Footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.Footer-list li {
+  margin: 10px 0;
+}
+
+.Footer-link {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.Footer-link:hover {
+  color: #1ec8bb;
+  text-decoration: none;
+}
+
+
+@media (max-width: 1100px) {
+  .Footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

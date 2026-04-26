@@ -1,0 +1,70 @@
+.OwnerMenu-container {
+  background: rgba(30, 200, 187, 1);
+  border-bottom: 1px solid #f4f4f5;
+  padding: 0;
+}
+
+
+.OwnerMenu-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: 45px;
+  align-items: center;
+}
+
+
+.OwnerMenu-item {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fbfbfb;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.OwnerMenu-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #212529;
+}
+
+
+.OwnerMenu-item:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+
+.OwnerMenu-item.OwnerMenu-item-selected,
+.OwnerMenu-item.OwnerMenu-item-selected:hover,
+.OwnerMenu-item.OwnerMenu-item-selected:active,
+.OwnerMenu-item.OwnerMenu-item-selected:focus,
+.OwnerMenu-item.OwnerMenu-item-selected:focus-visible {
+  color: #000 !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+
+
+@media (max-width: 768px) {
+  .OwnerMenu-wrapper {
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .OwnerMenu-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .OwnerMenu-item {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}

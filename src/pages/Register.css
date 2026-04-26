@@ -1,0 +1,572 @@
+/* Register Page */
+.Register-page {
+  padding: 0;
+}
+
+.Register-container {
+  padding: 40px 20px;
+}
+
+/* Success Message */
+.Register-success {
+  text-align: center;
+  padding: 80px 40px;
+  background: #f0fff4;
+  border-radius: 12px;
+  margin: 40px 0;
+}
+
+.Register-success i {
+  font-size: 64px;
+  color: #1ec8bb;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.Register-success h2 {
+  color: #1ec8bb;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.Register-success p {
+  color: #666;
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.Register-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* Header */
+.Register-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: none;
+  border-radius: 12px;
+  padding: 0 0 1px 0;
+  margin-bottom: 0px;
+}
+
+.Register-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.Register-header-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Register-header-icon span {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1ec8bb;
+}
+
+.Register-header-text {
+  color: #333;
+}
+
+.Register-header-subtitle {
+  font-size: 11px;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.Register-header-text h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 5px 0 0;
+}
+
+/* User Type Selector */
+.Register-type-selector {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.Register-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.Register-type-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.Register-type-btn:hover {
+  border-color: #1ec8bb;
+  background: #f5f5f5;
+}
+
+.Register-type-btn.active {
+  border-color: #1ec8bb;
+  background: #e8f8f6;
+  color: #1ec8bb;
+}
+
+.Register-type-btn i {
+  display: none;
+}
+
+/* Form */
+.Register-form {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.Register-form-section {
+  margin-bottom: 30px;
+}
+
+.Register-form-section h3 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1ec8bb;
+}
+
+.Register-form-section:last-child {
+  margin-bottom: 20px;
+}
+
+.Register-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.Register-form-grid.full {
+  grid-template-columns: 1fr;
+}
+
+.Register-form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.Register-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.Register-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.Register-form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.Register-form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 28px;
+}
+
+.Register-form-group input:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.Register-form-group select:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.Register-form-group input.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+.Register-form-group select.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+/* Experience Inputs Group */
+.Register-form-experience-group .Register-experience-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.Register-form-experience-group input {
+  width: 100%;
+}
+
+.Register-form-experience-group select {
+  width: 100%;
+}
+
+/* Gender Options */
+.Register-gender-options {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.Register-gender-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.Register-gender-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  width: 0;
+  height: 0;
+}
+
+.Register-gender-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.Register-gender-circle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.Register-gender-option input[type="radio"]:checked ~ .Register-gender-circle {
+  border-color: #1ec8bb;
+  background-color: #1ec8bb;
+}
+
+.Register-gender-option input[type="radio"]:checked ~ .Register-gender-circle::after {
+  background: white;
+}
+
+.Register-gender-label {
+  font-size: px;
+  font-weight: 500;
+  color: #333;
+  user-select: none;
+}
+
+/* Field Error */
+.Register-field-error {
+  display: block;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.Register-field-error i {
+  margin-right: 4px;
+}
+
+/* Form Error */
+.Register-form-error {
+  background: #ffe8e8;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #ff6b6b;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.Register-form-error i {
+  font-size: 16px;
+}
+
+/* Location Autocomplete */
+.Register-location-wrapper {
+  position: relative;
+}
+
+.Register-location-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.Register-location-loading {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1ec8bb;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.Register-location-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.Register-location-suggestions li {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+.Register-location-suggestions li:last-child {
+  border-bottom: none;
+}
+
+.Register-location-suggestions li:hover {
+  background: #f5f5f5;
+}
+
+.Register-location-suggestions li i {
+  color: #1ec8bb;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.Register-location-suggestions li span {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* Form Actions */
+.Register-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.Register-btn-submit {
+  flex: 1;
+  padding: 14px 20px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.Register-btn-submit:hover {
+  background: #17b3a7;
+}
+
+.Register-btn-submit:disabled {
+  background: #9be8df;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.Register-btn-submit i {
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .Register-container {
+    padding: 20px 16px;
+  }
+
+  .Register-header {
+    flex-direction: column;
+    text-align: start;
+    gap: 16px;
+    padding: 16px 20px;
+    align-items: flex-start;
+  }
+
+  .Register-header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .Register-header-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .Register-header-icon span {
+    font-size: 28px;
+  }
+
+  .Register-header-text h1 {
+    font-size: 20px;
+  }
+
+  .Register-type-options {
+    grid-template-columns: 1fr;
+  }
+
+  .Register-form {
+    padding: 20px;
+  }
+
+  .Register-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .Register-form-section {
+    margin-bottom: 20px;
+  }
+
+  .Register-form-actions {
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .Register-btn-submit {
+    width: 100%;
+  }
+
+  .Register-success {
+    padding: 60px 20px;
+    margin: 20px 0;
+  }
+
+  .Register-success i {
+    font-size: 48px;
+  }
+
+  .Register-success h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Register-container {
+    padding: 16px 12px;
+  }
+
+  .Register-form {
+    padding: 16px;
+  }
+
+  .Register-header {
+    padding: 12px 16px;
+  }
+
+  .Register-header-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .Register-form-section h3 {
+    font-size: 14px;
+  }
+
+  .Register-form-group label {
+    font-size: 12px;
+  }
+
+  .Register-form-group input {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}

@@ -1,0 +1,93 @@
+.CountryCodeSelector-container {
+  position: relative;
+  display: inline-block;
+  z-index: 100;
+}
+
+.CountryCodeSelector-button {
+  padding: 8px 10px;
+  background-color: #f9f9f9;
+  color: black;
+  font-weight: 600;
+  border-right: 1px solid #ddd;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  min-width: 50px;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.CountryCodeSelector-icon {
+  font-size: 10px;
+  color: #666;
+  transition: transform 0.2s;
+}
+
+.CountryCodeSelector-button:hover {
+  background-color: #f0f0f0;
+}
+
+.CountryCodeSelector-button:focus {
+  outline: 2px solid #1ec8bb;
+  outline-offset: -2px;
+}
+
+.CountryCodeSelector-dropdown {
+  position: fixed;
+  background-color: white;
+  border: 1px solid #ddd;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 10000;
+  min-width: 260px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.CountryCodeSelector-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background-color: white;
+  color: black;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s;
+}
+
+.CountryCodeSelector-flag {
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.CountryCodeSelector-option:hover {
+  background-color: #e8f4f8;
+}
+
+.CountryCodeSelector-option.selected {
+  background-color: #1ec8bb;
+  color: white;
+  font-weight: 600;
+}
+
+.CountryCodeSelector-option.placeholder {
+  color: #999;
+  font-style: italic;
+  background-color: #f5f5f5;
+  cursor: default;
+  border-bottom: 1px solid #ddd;
+}
+
+.CountryCodeSelector-option.placeholder:hover {
+  background-color: #f5f5f5;
+}
+
+

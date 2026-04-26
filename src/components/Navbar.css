@@ -1,0 +1,416 @@
+.NavBar-wrapper {
+  background: #f7f7f7;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.NavBar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  font-family: Arial, sans-serif;
+}
+
+.NavBar-title {
+  font-weight: 900;
+  font-size: 24px;
+  color: #111;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.NavBar-title:hover {
+  color: #1ec8bb;
+}
+
+.NavBar-links {
+  display: flex;
+  gap: 6px;
+}
+
+.NavBar-link {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  text-decoration: none;
+  color: #333; 
+  transition: background 0.2s, color 0.2s;
+}
+
+.NavBar-link:hover {
+  background: #e8e8e8;
+}
+
+.NavBar-link.active {
+  background: #1ec8bb;
+  color: #111;
+  font-weight: 700;
+}
+
+.NavBar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.NavBar-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.NavBar-search {
+  border: 1px solid #ddd;
+  padding: 8px 36px 8px 14px;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 14px;
+  width: 160px;
+  transition: width 0.2s, border-color 0.2s;
+}
+
+.NavBar-search:focus {
+  outline: none;
+  border-color: #1ec8bb;
+  width: 200px;
+}
+
+.NavBar-search-icon {
+  position: absolute;
+  right: 12px;
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Search Suggestions Dropdown */
+.NavBar-search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1002;
+  max-height: 400px;
+  overflow-y: auto;
+  animation: searchDropdownFadeIn 0.15s ease;
+}
+
+@keyframes searchDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.NavBar-search-suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.NavBar-search-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.NavBar-search-suggestion-item:hover,
+.NavBar-search-suggestion-item.selected {
+  background: #f8f8f8;
+}
+
+.NavBar-search-suggestion-item > i {
+  color: #1ec8bb;
+  font-size: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.NavBar-search-suggestion-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.NavBar-search-suggestion-title {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  word-wrap: break-word;
+}
+
+.NavBar-search-suggestion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #888;
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.NavBar-search-suggestion-badge i {
+  font-size: 10px;
+}
+
+.NavBar-search-no-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px;
+  color: #999;
+  font-size: 14px;
+}
+
+.NavBar-search-no-results i {
+  font-size: 16px;
+  color: #ccc;
+}
+
+.NavBar-signin {
+  background: transparent;
+  font-size: 14px; 
+  color: #333;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.NavBar-signin:hover {
+  border-color: #999;
+  background: #f0f0f0;
+}
+
+.NavBar-register {
+  text-decoration: none;
+  background: #1ec8bb;
+  color: black;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.NavBar-register:hover {
+  background: #17b3a7;
+}
+
+.NavBar-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.NavBar-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+
+  min-width: 240px;
+  background: #eeeeee;
+
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+
+  padding: 6px 0;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: 0.15s ease;
+
+  z-index: 1000;
+}
+
+
+.NavBar-dropdown:hover .NavBar-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.NavBar-menuItem {
+  width: 100%;
+  text-align: left;
+
+  border: none;
+  background: transparent;
+
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.NavBar-menuItem:hover {
+  background: #e1e1e1;
+}
+
+.NavBar-menuItem + .NavBar-menuItem {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* User Profile Section */
+.NavBar-user-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.NavBar-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.NavBar-user-profile:hover {
+  background: #17b3a7;
+}
+
+.NavBar-user-initials {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.5px;
+}
+
+.NavBar-user-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* User Dropdown Menu */
+.NavBar-user-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  min-width: 180px;
+  max-width: 280px;
+  animation: userMenuFadeIn 0.15s ease;
+}
+
+@keyframes userMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.NavBar-user-menu-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.NavBar-user-menu-item.user-info {
+  cursor: default;
+  padding: 12px 16px;
+  display: block;
+}
+
+.NavBar-user-menu-item.user-info strong {
+  display: block;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.NavBar-user-menu-item.user-info small {
+  display: block;
+  color: #999;
+  font-size: 12px;
+  word-break: break-word;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.NavBar-user-menu-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 0;
+}
+
+.NavBar-user-menu-item.edit-profile {
+  color: #333;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.NavBar-user-menu-item.edit-profile:hover {
+  background: #f5f5f5;
+}
+
+.NavBar-user-menu-item.edit-profile i {
+  font-size: 12px;
+}
+
+.NavBar-user-menu-item.logout {
+  color: #ff6b6b;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.NavBar-user-menu-item.logout:hover {
+  background: #fff5f5;
+}
+
+.NavBar-user-menu-item.logout i {
+  font-size: 12px;
+}

@@ -1,0 +1,692 @@
+/* HealthBooklet Styles */
+/* for owner */
+
+/* Override App-content centering for this page */
+.Page {
+  max-width: 100%;
+  margin: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+  .Petselector{
+    display: flex;
+  align-items: center;
+  /* gap: 2px; */
+  /* margin-bottom: 10px; */
+  /* padding: 2px; */
+  background: #f9f9f9;
+  border-radius: 8px;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Main Container for the Split Screen */
+.HealthBooklet-content {
+  display: flex;
+  gap: 30px; /* Space between the two panels */
+  align-items: flex-start; /* Aligns them at the top */
+  margin-top: 20px;
+  justify-content: flex-start; /* Align to left */
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 1100px; /* Match the search bar width above */
+}
+
+/* Left Panel: The Read-Only Identity Card */
+.HealthBooklet-left-panel {
+  flex: 0 0 520px; /* FIXED WIDTH: This makes it "smaller" as requested */
+  /* Alternatively, use percentage: flex: 0 0 35%; */
+  
+  /* Keep your existing styling, just scoped here */
+  border: 1px solid #1ec8bb;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(191, 236, 232, 0.03);
+
+  max-height: 70vh; /* Limits height to 80% of the screen height */
+  overflow-y: auto; /* Adds a scrollbar if content exceeds the height */
+  position: sticky; /* Keeps the panel visible even if you scroll the main page */
+  top: 20px;        /* Distance from top when sticky */
+}
+
+/* Right Panel: The New Medical Action Form */
+.HealthBooklet-right-panel {
+  flex: 0 0 450px; /* Fixed width narrower since inputs are stacked */
+  
+  /* background-color: #fff; */
+  /* border: 1px solid #eee; */
+  padding: 0; /* Remove padding */
+  border: none;
+  background-color: transparent; /* Transparent */
+  box-shadow: none;
+  min-height: auto;
+  /* border-radius: 12px;
+  padding: 25px;
+  min-height: 600px; Just so it looks substantial */
+  /* box-shadow: 0 4px 12px rgba(0,0,0,0.05); */
+}
+
+/* Responsive: Stack them on mobile */
+@media (max-width: 900px) {
+  .HealthBooklet-content {
+    flex-direction: column;
+  }
+  .HealthBooklet-left-panel {
+    flex: auto;
+    width: 100%;
+  }
+}
+
+
+.HealthBooklet-left-panel .HealthBooklet-grid-2 {
+  grid-template-columns: 1fr 1fr; /* CHANGED: Forces 2 columns instead of 1 */
+  gap: 20px; /* Increased gap slightly for better separation */
+}
+
+.HealthBooklet-left-panel .HealthBooklet-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.HealthBooklet-header {
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.HealthBooklet-instructions {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 15px;
+  line-height: 1.5;
+}
+
+.HealthBooklet-search {
+  display: flex;
+  /* gap: 10px; */
+}
+
+.HealthBooklet-search-input {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.HealthBooklet-search-btn {
+  padding: 10px 20px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.HealthBooklet-search-btn:hover {
+  background: #1ab5a8;
+}
+
+.HealthBooklet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.HealthBooklet-booklet-section {
+  border: 1px solid #eee;
+  padding: 25px;
+  border-radius: 8px;
+  background: rgba(30, 200, 187, 0.03);
+}
+
+.HealthBooklet-booklet-section-title {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1ec8bb;
+}
+
+.HealthBooklet-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.HealthBooklet-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.HealthBooklet-label {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  opacity: 0.85;
+  font-weight: 600;
+  color: #030303;
+}
+
+.HealthBooklet-input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.HealthBooklet-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.HealthBooklet-input option {
+  color: #333;
+  background-color: #fff;
+  padding: 8px;
+}
+
+.HealthBooklet-input option:checked {
+  background: linear-gradient(#1ec8bb, #1ec8bb);
+  background-color: #1ec8bb;
+  color: black;
+}
+
+.HealthBooklet-input option:not(:checked) {
+  color: #999;
+}
+
+.HealthBooklet-field.hasError .HealthBooklet-input {
+  border-color: #dc3545;
+}
+
+.HealthBooklet-field.hasError .HealthBooklet-input:focus {
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.1);
+}
+
+.HealthBooklet-error {
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.HealthBooklet-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.HealthBooklet-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+
+.HealthBooklet-radio-label input[type="radio"] {
+  display: none;
+}
+
+.HealthBooklet-radio-custom {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #1ec8bb;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.HealthBooklet-radio-label input[type="radio"]:checked + .HealthBooklet-radio-custom {
+  background: #1ec8bb;
+}
+
+.HealthBooklet-radio-label input[type="radio"]:checked + .HealthBooklet-radio-custom::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.HealthBooklet-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 0px;
+  border-top: none;
+}
+
+.HealthBooklet-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+
+.HealthBooklet-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #1ec8bb;
+}
+
+.HealthBooklet-btn {
+  padding: 12px 30px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: center;
+  min-width: 150px;
+}
+
+.HealthBooklet-btn:hover {
+  background: #1ab5a8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 200, 187, 0.3);
+}
+
+.HealthBooklet-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .HealthBooklet-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .HealthBooklet-search {
+    flex-direction: column;
+  }
+
+  .HealthBooklet-search-input {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- RIGHT PANEL ACTION AREA --- */
+
+.NewAction-container {
+   border: 1px solid #1ec8bb;
+  background-color: rgba(30, 200, 187, 1); /* The grey background from the image */
+  padding: 30px;
+  border-radius: 16px;
+  position: relative;
+  min-height: 210px;
+}
+
+/* Custom Action Dropdown (The Button-Selector) */
+.ActionType-selector {
+  background-color: #ffffff; /* Darker grey for the button */
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px; /* Space before the inputs */
+  position: relative;
+}
+
+.ActionType-selector:hover {
+  background-color: #cecece;
+}
+
+/* Search Input for Vaccines */
+.Vaccine-search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.Vaccine-search-input {
+  width: 100%;
+  padding: 12px 15px;
+  padding-right: 35px; /* Space for search icon */
+  border: 1px solid #ccc; /* White/Light border */
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  font-size: 15px; /* Increased font size for better visibility */
+  height: 44px; /* Increased height for better visibility */
+  box-sizing: border-box;
+}
+
+.Vaccine-search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+/* Row for Input + Date */
+.NewAction-row {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+/* Submit Button */
+.NewAction-submit {
+  background-color: #28a745; /* Turquoise */
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  float: right; /* Move to right */
+  margin-top: 30px;
+}
+
+.NewAction-submit:hover {
+  background-color: #17b3a7;
+}
+
+/* Suggestions Dropdown for Vaccine Search */
+.Vaccine-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #1ec8bb;
+  border-radius: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 100;
+  margin-top: 4px;
+  box-shadow: 0 6px 12px rgba(30, 200, 187, 0.15);
+}
+
+.Vaccine-suggestion-item {
+  padding: 12px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  line-height: 1.4;
+  transition: all 0.2s;
+}
+
+.Vaccine-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.Vaccine-suggestion-item:hover {
+  background-color: #1ec8bb;
+  color: white;
+  padding-left: 16px;
+}
+
+
+
+
+
+
+
+
+.ActionType-selector {
+  /* ... keep existing styles ... */
+  position: relative; /* Crucial for positioning the menu */
+  user-select: none;  /* Prevents text highlighting */
+}
+
+/* The Dropdown Menu */
+.ActionType-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 200; /* Higher than inputs */
+  margin-top: 5px;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.ActionType-option {
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.2s;
+}
+
+.ActionType-option:last-child {
+  border-bottom: none;
+}
+
+.ActionType-option:hover {
+  background-color: #f0f8ff; /* Light blue hover */
+  color: #1ec8bb;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+
+
+/* Custom Scrollbar for the Left Panel */
+.HealthBooklet-left-panel::-webkit-scrollbar {
+  width: 12px; /* Thin scrollbar */
+}
+
+.HealthBooklet-left-panel::-webkit-scrollbar-track {
+  background: transparent;
+  margin-top: 5px;    /* Space from the top edge */
+  margin-bottom: 5px; /* Space from the bottom edge */
+}
+
+.HealthBooklet-left-panel::-webkit-scrollbar-thumb {
+  background: #ccc; 
+  border-radius: 20px;       /* Roundness */
+  border: 3px solid transparent; /* Creates the transparent "space" around the bar */
+  background-clip: content-box;  /* Paints the color only inside the border */
+}
+
+.HealthBooklet-left-panel::-webkit-scrollbar-thumb:hover {
+  background: #798382; /* Turquoise on hover */
+  /* background: #1ec8bb; Turquoise on hover */
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Print Styles */
+@media print {
+  /* Hide UI elements when printing */
+  nav,
+  .Navbar,
+  .Page > div:first-child,
+  .Page h1,
+  .HealthBooklet-header,
+  .HealthBooklet-right-panel,
+  button,
+  input[type="text"],
+  input[type="search"],
+  .Page footer,
+  footer,
+  [role="navigation"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Show the booklet content */
+  .HealthBooklet-content {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: white;
+    margin: 0;
+    padding: 0;
+  }
+
+  .Page {
+    display: block;
+    width: 100%;
+  }
+
+  .HealthBooklet-left-panel {
+    position: static;
+    flex: none;
+    width: 100%;
+    max-height: none;
+    border: none;
+    padding: 0;
+    background: white;
+    page-break-after: avoid;
+  }
+
+  .HealthBooklet-booklet-section-title {
+    page-break-after: avoid;
+  }
+
+  .form-section {
+    page-break-inside: avoid;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Fullscreen Styles */
+.HealthBooklet-left-panel:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex: none;
+  background: white !important;
+  padding: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+.HealthBooklet-left-panel:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex: none;
+  background: white !important;
+  padding: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+.HealthBooklet-left-panel:-moz-full-screen {
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex: none;
+  background: white !important;
+  padding: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+/* Sticky button bar in fullscreen */
+.HealthBooklet-left-panel:fullscreen > div:first-child,
+.HealthBooklet-left-panel:-webkit-full-screen > div:first-child,
+.HealthBooklet-left-panel:-moz-full-screen > div:first-child {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 100;
+  padding: 10px 20px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #eee;
+}
+
+/* Content padding in fullscreen */
+.HealthBooklet-left-panel:fullscreen > div:nth-child(n+2),
+.HealthBooklet-left-panel:-webkit-full-screen > div:nth-child(n+2) {
+  padding: 0 20px;
+}
+
+/* Ensure white background in fullscreen mode */
+:-webkit-full-screen {
+  background: white !important;
+}
+
+:-moz-full-screen {
+  background: white !important;
+}
+
+:fullscreen {
+  background: white !important;
+}

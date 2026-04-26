@@ -1,0 +1,14 @@
+.examine-icon {
+  position: absolute;
+  display: inline-block;
+  vertical-align: middle;
+
+  /* The background color provided in Figma usually refers to the shape fill, 
+     which is handled by the "color" prop in the React component. 
+     Uncomment below if you specifically need a background box. */
+  /* background: #0B1719; */
+
+  /* Default sizing based on viewbox */
+  width: 17px;
+  height: 21px;
+}

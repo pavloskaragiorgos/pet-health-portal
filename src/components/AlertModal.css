@@ -1,0 +1,111 @@
+.alert-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.alert-modal-content {
+  background-color: white;
+  border-radius: 8px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.alert-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.alert-icon {
+  font-size: 24px;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.alert-icon.success {
+  background-color: #e8f5e9;
+  color: #4caf50;
+}
+
+.alert-icon.error {
+  background-color: #ffebee;
+  color: #f44336;
+}
+
+.alert-icon.warning {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+.alert-icon.info {
+  background-color: #e3f2fd;
+  color: #2196f3;
+}
+
+.alert-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.alert-modal-message {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.alert-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.alert-modal-button {
+  padding: 10px 24px;
+  background-color: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.alert-modal-button:hover {
+  background-color: #19a99f;
+}
+
+.alert-modal-button:active {
+  background-color: #158178;
+}

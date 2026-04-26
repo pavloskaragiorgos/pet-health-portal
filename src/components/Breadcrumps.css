@@ -1,0 +1,32 @@
+.Breadcrumbs {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.Breadcrumbs a {
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.Breadcrumbs a:hover {
+  color: #1ec8bb;
+  text-decoration: none;
+}
+
+.Breadcrumbs-separator {
+  color: #aaa;
+  margin: 0 4px;
+}
+
+.Breadcrumbs-current {
+  color: #666;
+  text-decoration: none;
+  transition: color 0.3s;
+  /* font-weight: 600; */
+}

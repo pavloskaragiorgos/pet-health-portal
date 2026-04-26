@@ -1,0 +1,106 @@
+.group-cards-container {
+  padding: 40px 20px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #5eccc0 0%, #4ab8ad 100%);
+  padding: 18px 15px;
+  color: white;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-header .icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.card-header .title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  padding: 8px;
+  margin-bottom: 6px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  color: #666;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+/* Restored the padding-left shift here.
+   The arrows are still removed (no ::before), 
+   but the slide animation is back.
+*/
+.task-item:hover {
+  background: #e8f5f3;
+  color: #2c3e50;
+  padding-left: 16px; /* This creates the slide effect */
+}
+
+.task-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    padding: 15px 12px;
+  }
+
+  .card-header .title {
+    font-size: 18px;
+  }
+}

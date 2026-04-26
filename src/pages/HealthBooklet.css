@@ -1,0 +1,56 @@
+/* HealthBooklet specific styles */
+
+/* Center the booklet content */
+.Page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.Page h1 {
+  width: 100%;
+  text-align: center;
+}
+
+/* Full width selector container */
+.PetDeclarations-selector {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto !important;
+  padding: 16px !important;
+}
+
+.HealthBooklet-content {
+  display: flex;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+}
+
+.HealthBooklet-left-panel-owner {
+  flex: 0 0 700px;
+  border: 1px solid #1ec8bb;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(191, 236, 232, 0.03);
+  position: sticky;
+  top: 20px;
+}
+
+@media print {
+  .PetDeclarations-selector {
+    display: none !important;
+  }
+  
+  .HealthBooklet-left-panel-owner {
+    border: none !important;
+    background: transparent !important;
+  }
+  
+  .Page h1,
+  .Breadcrumbs {
+    display: none !important;
+  }
+}

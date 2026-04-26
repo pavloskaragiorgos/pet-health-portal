@@ -1,0 +1,92 @@
+.Owners-page {
+  /* Container inherits max-width from App-content */
+  padding: 0; /* Remove duplicate padding */
+}
+
+
+.Owners-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.Owners-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;  
+}
+
+.Owners-breadcrumb {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+
+.Owners-header h1 {
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.Owners-cards {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Owners-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.Owners-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.Owners-card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.Owners-card.disabled:hover {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transform: translateY(0);
+}
+
+.Owners-card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+
+.Owners-card p {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+}
+
+.Owners-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+@media (max-width: 600px) {
+  .Owners-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

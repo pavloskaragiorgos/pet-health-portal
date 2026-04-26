@@ -1,0 +1,645 @@
+/* Found Pet Report Page */
+.FoundPet-page {
+  padding: 0;
+}
+
+.FoundPet-loading {
+  text-align: center;
+  padding: 60px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Success Message */
+.FoundPet-success {
+  text-align: center;
+  padding: 80px 40px;
+  background: #f0fff4;
+  border-radius: 12px;
+  margin: 40px 0;
+}
+
+.FoundPet-success i {
+  font-size: 64px;
+  color: #1ec8bb;
+  margin-bottom: 20px;
+}
+
+.FoundPet-success h2 {
+  color: #1ec8bb;
+  margin-bottom: 10px;
+}
+
+.FoundPet-success p {
+  color: #666;
+  margin: 5px 0;
+}
+
+/* Breadcrumb */
+.FoundPet-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.FoundPet-breadcrumb a {
+  color: #666;
+  text-decoration: none;
+}
+
+.FoundPet-breadcrumb a:hover {
+  color: #1ec8bb;
+}
+
+/* Header */
+.FoundPet-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: none;
+  border-radius: 12px;
+  padding: 0 0px 0 0;
+  margin-bottom: 10px;
+}
+
+.FoundPet-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.FoundPet-header-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  background: #f0f0f0;
+}
+
+.FoundPet-header-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.FoundPet-lost-badge {
+  position: absolute;
+  top: 5px;
+  right: -10px;
+  background: #ffa500;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+  transform: rotate(15deg);
+}
+
+
+.FoundPet-btn-back {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.FoundPet-btn-back:hover {
+  border-color: #1ec8bb;
+  color: #1ec8bb;
+  background: #f0fffe;
+}
+
+.FoundPet-header-subtitle {
+  font-size: 11px;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+}
+
+.FoundPet-header-text h1 {
+  /* font-size: 24px;
+  font-weight: 800; */
+  margin: 5px 0 0;
+}
+
+/* Pet Info Table */
+.FoundPet-info-table {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.FoundPet-info-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.FoundPet-info-row:last-child {
+  margin-bottom: 0;
+}
+
+.FoundPet-info-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.FoundPet-info-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+.FoundPet-info-value {
+  font-size: 14px;
+  color: #333;
+}
+
+.FoundPet-info-photo {
+  width: 100px;
+  height: 80px;
+  background: #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.FoundPet-info-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.FoundPet-info-photo span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Form */
+.FoundPet-form {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.FoundPet-form-section {
+  margin-bottom: 30px;
+}
+
+.FoundPet-form-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1ec8bb;
+}
+
+.FoundPet-form-group {
+  margin-bottom: 20px;
+}
+
+.FoundPet-form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.FoundPet-form-group input[type="text"],
+.FoundPet-form-group input[type="tel"],
+.FoundPet-form-group input[type="email"],
+.FoundPet-form-group input[type="date"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.FoundPet-form-group input:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.FoundPet-form-group input.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+/* Date Input with dd/mm/yyyy format */
+.FoundPet-date-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.FoundPet-date-wrapper input[type="text"] {
+  flex: 1;
+  padding-right: 50px;
+}
+
+.FoundPet-date-picker-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Date picker calendar styling */
+.FoundPet-date-picker-hidden::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+/* Style the date picker popup (works in Chrome/Edge) */
+::-webkit-datetime-edit {
+  padding: 0;
+}
+
+::-webkit-datetime-edit-fields-wrapper {
+  background: transparent;
+}
+
+::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.5);
+}
+
+/* Custom date picker styling via color-scheme */
+input[type="date"] {
+  color-scheme: light;
+}
+
+/* Modern browsers date picker theming */
+@supports (accent-color: #1ec8bb) {
+  input[type="date"] {
+    accent-color: #1ec8bb;
+  }
+}
+
+.FoundPet-date-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 36px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.FoundPet-date-btn:hover {
+  background: #1ec8bb;
+  border-color: #1ec8bb;
+  color: white;
+}
+
+.FoundPet-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff6b6b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.FoundPet-error i {
+  font-size: 14px;
+}
+
+/* Location Autocomplete */
+.FoundPet-location-wrapper {
+  position: relative;
+}
+
+.FoundPet-location-wrapper input {
+  padding-right: 40px;
+}
+
+.FoundPet-location-loading {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1ec8bb;
+}
+
+.FoundPet-location-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.FoundPet-location-suggestions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+}
+
+.FoundPet-location-suggestions li:last-child {
+  border-bottom: none;
+}
+
+.FoundPet-location-suggestions li:hover {
+  background: #f0ffff;
+}
+
+.FoundPet-location-suggestions li i {
+  color: #1ec8bb;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.FoundPet-location-suggestions li span {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* File Upload */
+.FoundPet-upload-area {
+  position: relative;
+}
+
+.FoundPet-file-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.FoundPet-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.FoundPet-upload-label:hover {
+  border-color: #1ec8bb;
+  background: #f0ffff;
+}
+
+.FoundPet-upload-label i {
+  font-size: 32px;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.FoundPet-upload-label span {
+  font-size: 14px;
+  color: #666;
+}
+
+.FoundPet-upload-hint {
+  font-size: 12px !important;
+  color: #999 !important;
+  margin-top: 8px;
+}
+
+.FoundPet-file-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.FoundPet-image-preview {
+  width: 100%;
+  max-width: 300px;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e0e0e0;
+}
+
+.FoundPet-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.FoundPet-file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #e8f8f7;
+  border-radius: 8px;
+}
+
+.FoundPet-file-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1ec8bb;
+  font-size: 14px;
+}
+
+.FoundPet-file-name i {
+  font-size: 20px;
+}
+
+.FoundPet-file-name span {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.FoundPet-file-delete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  color: #ff6b6b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.FoundPet-file-delete:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+/* Form Actions */
+.FoundPet-form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.FoundPet-btn-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.FoundPet-btn-wrapper[title]:hover:has(button:disabled)::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: #333;
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.FoundPet-btn-wrapper[title]:hover:has(button:disabled)::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #333;
+  z-index: 1000;
+  margin-bottom: -6px;
+}
+
+.FoundPet-btn-clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.FoundPet-btn-clear:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+.FoundPet-btn-submit {
+  flex: 1;
+  padding: 14px 24px;
+  background: #1ec8bb;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.FoundPet-btn-submit:hover {
+  background: #17b3a7;
+}
+
+.FoundPet-btn-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .FoundPet-header {
+    padding: 15px 20px;
+  }
+
+  .FoundPet-header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .FoundPet-header-text h1 {
+    font-size: 18px;
+  }
+
+  .FoundPet-info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .FoundPet-form {
+    padding: 20px;
+  }
+
+  .FoundPet-form-actions {
+    flex-direction: column;
+  }
+
+  .FoundPet-btn-clear {
+    justify-content: center;
+  }
+}

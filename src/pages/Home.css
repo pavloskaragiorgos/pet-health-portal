@@ -1,0 +1,134 @@
+.Home-page {
+  padding: 0;
+}
+
+/* Hero Section */
+.Home-hero {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 280px;
+  margin-bottom: 60px;
+}
+
+.Home-hero-content {
+  flex: 0 0 40%;
+  background: #1ec8bb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.Home-hero-content h1 {
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+  text-align: center;
+}
+
+.Home-hero-image {
+  flex: 1;
+  overflow: hidden;
+}
+
+.Home-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Feature Cards */
+.Home-features {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 20px 0 60px;
+}
+
+.Home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  width: 160px;
+  transition: transform 0.2s ease;
+}
+
+.Home-card:hover {
+  transform: translateY(-5px);
+}
+
+.Home-card-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #1ec8bb;
+  margin-bottom: 12px;
+  position: relative;
+  background: #f0f0f0;
+}
+
+.Home-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Home-card-avatar.lost {
+  border-color: #ffa500;
+}
+
+.Home-lost-badge {
+  position: absolute;
+  top: 5px;
+  right: -5px;
+  background: #ffa500;
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transform: rotate(15deg);
+}
+
+.Home-card-label {
+  background: #1ec8bb;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-align: center;
+  min-width: 120px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .Home-hero {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .Home-hero-content {
+    padding: 30px 20px;
+  }
+
+  .Home-hero-content h1 {
+    font-size: 22px;
+  }
+
+  .Home-hero-image {
+    height: 200px;
+  }
+
+  .Home-features {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+}

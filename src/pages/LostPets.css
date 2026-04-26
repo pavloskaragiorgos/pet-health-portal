@@ -1,0 +1,361 @@
+/* Lost Pets Page */
+.LostPets-page {
+  padding: 0;
+}
+
+.LostPets-loading {
+  text-align: center;
+  padding: 60px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Breadcrumb */
+.LostPets-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.LostPets-breadcrumb a {
+  color: #666;
+  text-decoration: none;
+}
+
+.LostPets-breadcrumb a:hover {
+  color: #1ec8bb;
+}
+
+/* Header */
+.LostPets-header {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border-radius: 12px;
+  padding: 0 0 20px 0;
+  margin-bottom: 20px;
+}
+
+.LostPets-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.LostPets-header-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  background: #f0f0f0;
+}
+
+.LostPets-header-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.LostPets-lost-badge {
+  position: absolute;
+  top: 5px;
+  right: -10px;
+  background: #ffa500;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+  transform: rotate(15deg);
+}
+
+.LostPets-header-text {
+  color: #333;
+}
+
+.LostPets-header-subtitle {
+  font-size: 11px;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+}
+
+.LostPets-header-text h1 {
+  /* font-size: 24px;
+  font-weight: 800; */
+  margin: 5px 0 0;
+}
+
+.LostPets-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.LostPets-filter-toggle:hover {
+  border-color: #1ec8bb;
+  color: #1ec8bb;
+  background: #f0fffe;
+}
+
+/* Filters */
+.LostPets-filters {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 20px 30px;
+  margin-bottom: 30px;
+}
+
+.LostPets-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.LostPets-filter-input,
+.LostPets-filter-select {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 120px;
+  flex: 1;
+  background: white;
+}
+
+.LostPets-filter-input:focus,
+.LostPets-filter-select:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.LostPets-search-btn {
+  width: 48px;
+  height: 48px;
+  background: white;
+  color: #333;
+  border:  1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.LostPets-search-btn:hover {
+  border-color: #1ec8bb;
+  color: #1ec8bb;
+  background: #f0fffe;
+}
+
+/* Pet Cards Grid */
+.LostPets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.LostPets-card {
+  background: #1ec8bb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.LostPets-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.LostPets-card-header h3 {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.LostPets-card-type {
+  color: white;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.LostPets-card-image {
+  background: white;
+  border-radius: 8px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.LostPets-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.LostPets-card-placeholder {
+  color: #999;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.LostPets-card-info {
+  flex: 1;
+  color: white;
+}
+
+.LostPets-card-area,
+.LostPets-card-date {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.LostPets-card-area strong,
+.LostPets-card-date strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.LostPets-card-details {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.LostPets-card-details li {
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+.LostPets-card-btn {
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.LostPets-card-btn:hover {
+  border-color: #1ec8bb;
+  color: #1ec8bb;
+  background: #f0fffe;
+}
+
+/* No Results */
+.LostPets-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  color: #666;
+  font-size: 16px;
+}
+
+/* Pagination */
+.LostPets-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.LostPets-page-btn {
+  background: white;
+  border: 1px solid #ddd;
+  color: #333;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.LostPets-page-btn:hover:not(:disabled) {
+  background: #1ec8bb;
+  color: white;
+  border-color: #1ec8bb;
+}
+
+.LostPets-page-btn.active {
+  background: #1ec8bb;
+  color: white;
+  border-color: #1ec8bb;
+}
+
+.LostPets-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.LostPets-page-btn.dots {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .LostPets-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .LostPets-header-content {
+    flex-direction: column;
+  }
+
+  .LostPets-header-text h1 {
+    font-size: 18px;
+  }
+
+  .LostPets-filter-group {
+    flex-direction: column;
+  }
+
+  .LostPets-filter-input,
+  .LostPets-filter-select {
+    width: 100%;
+  }
+
+  .LostPets-grid {
+    grid-template-columns: 1fr;
+  }
+}

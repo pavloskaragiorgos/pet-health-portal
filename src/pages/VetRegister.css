@@ -1,0 +1,407 @@
+/* VetRegister Page */
+.VetRegister-page {
+  padding: 0;
+}
+
+.VetRegister-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Success Message */
+.VetRegister-success {
+  text-align: center;
+  padding: 80px 40px;
+  background: #f0fff4;
+  border-radius: 12px;
+  margin: 40px 0;
+}
+
+.VetRegister-success i {
+  font-size: 64px;
+  color: #1ec8bb;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.VetRegister-success h2 {
+  color: #1ec8bb;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.VetRegister-success p {
+  color: #666;
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+/* Header */
+.VetRegister-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: #1ec8bb;
+  border-radius: 12px;
+  padding: 20px 30px;
+  margin-bottom: 30px;
+}
+
+.VetRegister-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.VetRegister-header-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.VetRegister-header-icon span {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1ec8bb;
+}
+
+.VetRegister-header-text {
+  color: white;
+}
+
+.VetRegister-header-subtitle {
+  font-size: 11px;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.VetRegister-header-text h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 5px 0 0;
+}
+
+/* Form */
+.VetRegister-form {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.VetRegister-form-section {
+  margin-bottom: 30px;
+}
+
+.VetRegister-form-section h3 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1ec8bb;
+}
+
+.VetRegister-form-section:last-child {
+  margin-bottom: 20px;
+}
+
+.VetRegister-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.VetRegister-form-grid.full {
+  grid-template-columns: 1fr;
+}
+
+.VetRegister-form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.VetRegister-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.VetRegister-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.VetRegister-form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.VetRegister-form-group input:focus {
+  outline: none;
+  border-color: #1ec8bb;
+}
+
+.VetRegister-form-group input.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+/* Field Error */
+.VetRegister-field-error {
+  display: block;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.VetRegister-field-error i {
+  margin-right: 4px;
+}
+
+/* Form Error */
+.VetRegister-form-error {
+  background: #ffe8e8;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #ff6b6b;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.VetRegister-form-error i {
+  font-size: 16px;
+}
+
+/* Location Autocomplete */
+.VetRegister-location-wrapper {
+  position: relative;
+}
+
+.VetRegister-location-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.VetRegister-location-loading {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1ec8bb;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.VetRegister-location-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.VetRegister-location-suggestions li {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+.VetRegister-location-suggestions li:last-child {
+  border-bottom: none;
+}
+
+.VetRegister-location-suggestions li:hover {
+  background: #f5f5f5;
+}
+
+.VetRegister-location-suggestions li i {
+  color: #1ec8bb;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.VetRegister-location-suggestions li span {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* Form Actions */
+.VetRegister-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.VetRegister-btn-submit {
+  flex: 1;
+  padding: 14px 20px;
+  background: #1ec8bb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.VetRegister-btn-submit:hover {
+  background: #17b3a7;
+}
+
+.VetRegister-btn-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.VetRegister-btn-submit i {
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .VetRegister-container {
+    padding: 20px 16px;
+  }
+
+  .VetRegister-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .VetRegister-header-content {
+    flex-direction: column;
+  }
+
+  .VetRegister-header-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .VetRegister-header-icon span {
+    font-size: 28px;
+  }
+
+  .VetRegister-header-text h1 {
+    font-size: 20px;
+  }
+
+  .VetRegister-form {
+    padding: 20px;
+  }
+
+  .VetRegister-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .VetRegister-form-section {
+    margin-bottom: 20px;
+  }
+
+  .VetRegister-form-actions {
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .VetRegister-btn-submit {
+    width: 100%;
+  }
+
+  .VetRegister-success {
+    padding: 60px 20px;
+    margin: 20px 0;
+  }
+
+  .VetRegister-success i {
+    font-size: 48px;
+  }
+
+  .VetRegister-success h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .VetRegister-container {
+    padding: 16px 12px;
+  }
+
+  .VetRegister-form {
+    padding: 16px;
+  }
+
+  .VetRegister-header {
+    padding: 12px 16px;
+  }
+
+  .VetRegister-header-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .VetRegister-form-section h3 {
+    font-size: 14px;
+  }
+
+  .VetRegister-form-group label {
+    font-size: 12px;
+  }
+
+  .VetRegister-form-group input {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}
